@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
+/* Dark mode piloté par la classe `.dark` sur <html> (posée avant le premier paint par le script inline du layout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens Horizon — "minimaliste professionnel".
+ * Neutres zinc + UNE couleur d'accent (bleu profond). Vert/rouge/orange réservés aux gains, dépassements, alertes.
+ * Contrastes vérifiés AA (≥ 4.5:1) pour le texte sur fond dans les deux thèmes.
+ */
 :root {
+  --radius: 0.5rem;
+
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #18181b; /* zinc-900 */
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --muted: #f4f4f5; /* zinc-100 */
+  --muted-foreground: #52525b; /* zinc-600 → 7.7:1 sur blanc */
+  --subtle: #fafafa; /* zinc-50, fonds de sections */
+  --border: #e4e4e7; /* zinc-200 */
+  --input: #d4d4d8; /* zinc-300 */
+  --ring: #1e3a8a;
+
+  /* Accent unique */
+  --brand: #1e3a8a; /* blue-900 */
+  --brand-foreground: #ffffff;
+  --brand-soft: #eef2fb; /* fond très léger pour états actifs / heatmap base */
+
+  /* Hover neutre (sémantique shadcn "accent") */
+  --hover: #f4f4f5;
+  --hover-foreground: #18181b;
+
+  /* Sémantiques financières */
+  --positive: #15803d; /* green-700 */
+  --negative: #b91c1c; /* red-700 */
+  --warning: #c2410c; /* orange-700 */
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+
+  /* Graphes : neutre + accent + déclinaisons, et couleurs de texte/grille lisibles dans les 2 thèmes */
+  --chart-neutral: #a1a1aa; /* zinc-400 */
+  --chart-1: #1e3a8a;
+  --chart-2: #3b82f6;
+  --chart-3: #93c5fd;
+  --chart-4: #71717a;
+  --chart-5: #d4d4d8;
+  --chart-grid: #f0f0f2;
+  --chart-text: #52525b;
+}
+
+.dark {
+  --background: #09090b; /* zinc-950 */
+  --foreground: #fafafa;
+  --card: #0f0f12;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --muted: #232327;
+  --muted-foreground: #a1a1aa; /* zinc-400 → 7.9:1 sur zinc-950 */
+  --subtle: #0c0c0f;
+  --border: #27272a; /* zinc-800 */
+  --input: #3f3f46;
+  --ring: #7c9cf5;
+
+  --brand: #7c9cf5; /* bleu éclairci pour garder le contraste AA sur fond sombre */
+  --brand-foreground: #09090b;
+  --brand-soft: #151c33;
+
+  --hover: #27272a;
+  --hover-foreground: #fafafa;
+
+  --positive: #4ade80;
+  --negative: #f87171;
+  --warning: #fb923c;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --chart-neutral: #52525b;
+  --chart-1: #7c9cf5;
+  --chart-2: #3b82f6;
+  --chart-3: #1e3a8a;
+  --chart-4: #a1a1aa;
+  --chart-5: #3f3f46;
+  --chart-grid: #1f1f23;
+  --chart-text: #a1a1aa;
+
+  color-scheme: dark;
 }
 
 @theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  /* alias shadcn */
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--brand-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--hover-foreground);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-text: var(--chart-text);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-fade-in: fade-in 150ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Chiffres alignés partout */
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
