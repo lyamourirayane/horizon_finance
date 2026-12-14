@@ -28,7 +28,7 @@ export function ChartCard({
 }) {
   return (
     <Card className={cn("flex min-w-0 flex-col", className)}>
-      <CardHeader className="flex-row items-start justify-between gap-3">
+      <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <CardTitle>{title}</CardTitle>
           {description ? <CardDescription className="text-xs">{description}</CardDescription> : null}

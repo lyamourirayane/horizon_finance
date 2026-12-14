@@ -64,3 +64,67 @@ export const BUDGET_WARNING_RATIO = 0.8;
 export const BUDGET_DANGER_RATIO = 1;
 
 export const TYPE_ORDER: TransactionType[] = ["expense", "investment", "income"];
+
+/* ------------------------------------------------------------------ */
+/* Simulateur d'investissement (phase 3)                               */
+/* ------------------------------------------------------------------ */
+
+export interface RateReference {
+  id: string;
+  label: string;
+  /** Taux annuel moyen en % (5 = 5 %). Valeurs INDICATIVES, à vérifier avant usage. */
+  taux: number;
+  description: string;
+  source: string;
+}
+
+/**
+ * ⚠️ Valeurs indicatives à vérifier (ordres de grandeur historiques, pas des prévisions).
+ * Les taux sont nominaux, avant impôts et frais.
+ */
+export const INVESTMENT_REFERENCES: RateReference[] = [
+  {
+    id: "livret",
+    label: "Compte sur carnet",
+    taux: 2.5,
+    description: "Épargne bancaire liquide. Taux minimum réglementé, révisé chaque semestre.",
+    source: "Bank Al-Maghrib, taux minimum des comptes sur carnet",
+  },
+  {
+    id: "bdt",
+    label: "Bons du Trésor",
+    taux: 3.5,
+    description: "Obligations de l'État marocain, maturités moyennes à longues (5 à 10 ans).",
+    source: "Bank Al-Maghrib, courbe des taux des BDT (marché secondaire)",
+  },
+  {
+    id: "opcvm",
+    label: "OPCVM diversifié",
+    taux: 5,
+    description: "Fonds mixte actions / obligations, frais de gestion inclus.",
+    source: "ASFIM, indices de performance des OPCVM",
+  },
+  {
+    id: "masi",
+    label: "MASI (actions Maroc)",
+    taux: 7,
+    description: "Bourse de Casablanca sur longue période, dividendes réinvestis. Forte volatilité à court terme.",
+    source: "Bourse de Casablanca, historique de l'indice MASI",
+  },
+  {
+    id: "sp500",
+    label: "S&P 500",
+    taux: 10,
+    description: "Actions américaines, ~10 % nominal historique long terme, dividendes réinvestis, en USD (hors effet de change).",
+    source: "S&P Dow Jones Indices, performance historique long terme",
+  },
+];
+
+export const CUSTOM_REFERENCE_ID = "custom";
+
+/** Inflation annuelle par défaut, en % (Maroc : ~1 à 2 % sur longue période, avec des pics en 2022-2023). */
+export const DEFAULT_INFLATION_PCT = 2;
+
+/** Références superposées par défaut dans le comparateur. */
+export const DEFAULT_COMPARE_IDS = ["livret", "opcvm", "sp500"] as const;
+export const MAX_COMPARE = 3;
