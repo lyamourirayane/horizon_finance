@@ -117,9 +117,13 @@ export const useBudgetStore = create<BudgetState>()((set, get) => {
       if (get().status === "loading" || get().status === "ready") return;
       const today = toISODate(new Date());
       set({ status: "loading", today, month: monthOf(today) });
+      const source = repo();
       try {
-        hydrate(await repo().load());
+        const data = await source.load();
+        if (source !== repository) return; // source changée pendant le chargement (connexion…)
+        hydrate(data);
       } catch (error) {
+        if (source !== repository) return;
         console.error(error);
         set({ status: "error", error: "Impossible de charger vos données." });
       }
@@ -258,6 +262,18 @@ export const useBudgetStore = create<BudgetState>()((set, get) => {
     },
   };
 });
+
+/**
+ * Change de source de données (connexion / déconnexion) : si le budget était déjà chargé,
+ * il est vidé puis rechargé depuis la nouvelle source. Sinon, le prochain `init` l'utilisera.
+ */
+export async function switchBudgetRepository(next: Repository) {
+  repository = next;
+  const { status } = useBudgetStore.getState();
+  if (status === "idle") return;
+  useBudgetStore.setState({ ...EMPTY, status: "idle", error: null });
+  await useBudgetStore.getState().init();
+}
 
 /** Charge le store au montage (idempotent). */
 export function initBudgetStore() {

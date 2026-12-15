@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { AccountButton } from "@/components/auth/account-button";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { NAV_ITEMS, isActive } from "./nav-items";
@@ -37,7 +38,8 @@ export function SiteHeader() {
             })}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center">
+        <div className="ml-auto flex items-center gap-1">
+          <AccountButton />
           <ThemeToggle />
         </div>
       </div>

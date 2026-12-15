@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AlertTriangle, X } from "lucide-react";
+import { useAuthStore } from "@/lib/stores/auth-store";
 import { initBudgetStore, useBudgetStore } from "@/lib/stores/budget-store";
 import { Onboarding } from "./onboarding";
 
@@ -16,9 +17,12 @@ export function BudgetGate({ children }: { children: React.ReactNode }) {
   const error = useBudgetStore((s) => s.error);
   const dismissError = useBudgetStore((s) => s.dismissError);
 
+  // Avec Supabase : on attend de savoir si l'utilisateur est connecté (source locale ou distante).
+  const authReady = useAuthStore((s) => s.status !== "loading");
+
   React.useEffect(() => {
-    void initBudgetStore();
-  }, []);
+    if (authReady) void initBudgetStore();
+  }, [authReady]);
 
   return (
     <>

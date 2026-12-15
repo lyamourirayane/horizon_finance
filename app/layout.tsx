@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { AuthBootstrap } from "@/components/auth/auth-bootstrap";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { themeInitScript } from "@/lib/stores/theme-store";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Aller au contenu
         </a>
         <TooltipProvider>
+          <AuthBootstrap />
           <SiteHeader />
           <main id="contenu" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-20 sm:px-6 md:pb-12 md:pt-24">
             {children}
