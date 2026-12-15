@@ -15,7 +15,7 @@ import { INVESTMENT_REFERENCES, MAX_COMPARE } from "@/config/presets";
 import { CSV_BOM, toCSV } from "@/lib/csv";
 import { downloadFile } from "@/lib/download";
 import { compareRates, growthSeries, simulateCompound, type CompoundResult } from "@/lib/finance/compound";
-import { formatMAD, formatNumber, formatPercent } from "@/lib/format";
+import { formatMAD, formatPercent } from "@/lib/format";
 import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
 import {
   DEFAULT_INVESTMENT_FORM, parseInvestmentParams, serializeInvestmentParams, toCompoundParams, type InvestmentForm,

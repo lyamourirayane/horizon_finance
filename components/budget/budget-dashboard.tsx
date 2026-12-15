@@ -14,6 +14,7 @@ import {
 import { useBudgetStore } from "@/lib/stores/budget-store";
 import type { Transaction } from "@/lib/schemas/budget";
 import { DaySheet, type DaySheetState } from "./day-sheet";
+import { HorizonCard } from "./horizon-card";
 import { Insights } from "./insights";
 import { KpiRow } from "./kpi-row";
 import { MonthCalendar } from "./month-calendar";
@@ -93,6 +94,8 @@ export function BudgetDashboard() {
       <KpiRow summary={summary} savingsGoalPct={settings.savingsGoalPct} />
 
       <Insights insights={insights} categories={catMap} transactions={transactions} />
+
+      <HorizonCard transactions={transactions} currentMonth={currentMonth} />
 
       <section aria-label="Calendrier">
         <MonthCalendar month={month} days={days} today={today} categories={catMap} onSelectDay={(date) => setSheet({ date })} />

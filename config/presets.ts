@@ -128,3 +128,36 @@ export const DEFAULT_INFLATION_PCT = 2;
 /** Références superposées par défaut dans le comparateur. */
 export const DEFAULT_COMPARE_IDS = ["livret", "opcvm", "sp500"] as const;
 export const MAX_COMPARE = 3;
+
+/* ------------------------------------------------------------------ */
+/* Crédit                                                              */
+/* ------------------------------------------------------------------ */
+
+export type LoanType = "immobilier" | "consommation" | "auto";
+
+export interface LoanPreset {
+  id: LoanType;
+  label: string;
+  amount: number;
+  years: number;
+  /** Taux nominal annuel en %. */
+  ratePct: number;
+  /** Frais de dossier en % du montant emprunté. */
+  feesPct: number;
+  /** Assurance emprunteur, taux annuel en %. */
+  insurancePct: number;
+  insuranceBase: "initial" | "remaining";
+}
+
+/**
+ * ⚠️ Ordres de grandeur INDICATIFS du marché marocain (à vérifier auprès des banques) :
+ * le type ne change que les valeurs par défaut, tous les champs restent modifiables.
+ */
+export const LOAN_PRESETS: Record<LoanType, LoanPreset> = {
+  immobilier: { id: "immobilier", label: "Immobilier", amount: 1_000_000, years: 20, ratePct: 4.5, feesPct: 0.5, insurancePct: 0.35, insuranceBase: "remaining" },
+  consommation: { id: "consommation", label: "Consommation", amount: 100_000, years: 5, ratePct: 7.5, feesPct: 1, insurancePct: 0.5, insuranceBase: "initial" },
+  auto: { id: "auto", label: "Auto", amount: 250_000, years: 5, ratePct: 6.5, feesPct: 1, insurancePct: 0.4, insuranceBase: "initial" },
+};
+
+/** TVA sur les intérêts des crédits au Maroc (paramétrable dans le simulateur). */
+export const DEFAULT_LOAN_VAT_PCT = 10;

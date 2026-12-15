@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/coming-soon";
+import { PageHeader } from "@/components/layout/page-header";
+import { LoanSimulator } from "@/components/simulators/loan/loan-simulator";
 
-export const metadata: Metadata = { title: "Simulateur de crédit" };
+export const metadata: Metadata = {
+  title: "Simulateur de crédit",
+  description: "Mensualité, coût total, TAEG et tableau d'amortissement, TVA sur intérêts comprise.",
+};
 
 export default function LoanSimulatorPage() {
-  return <ComingSoon title="Simulateur de crédit" description="Mensualité, coût total et TAEG." phase={4} />;
+  return (
+    <div className="space-y-6">
+      <PageHeader title="Simulateur de crédit" description="Mensualité, coût total, TAEG et tableau d'amortissement." />
+      <LoanSimulator />
+    </div>
+  );
 }
