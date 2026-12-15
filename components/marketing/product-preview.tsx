@@ -1,12 +1,15 @@
+import { t } from "@/lib/i18n";
+import { formatMAD, formatPercent } from "@/lib/format";
+
 /**
  * Aperçu produit décoratif (landing) : une vue simplifiée du tableau de bord, en HTML/SVG statique.
  * Chiffres illustratifs. Masqué aux lecteurs d'écran (une description courte le remplace).
  */
-const KPIS = [
-  { label: "Dépensé", value: "7 840 MAD", hint: "71 % du budget", tone: "text-muted-foreground" },
-  { label: "Reste / jour", value: "198 MAD", hint: "sur 16 jours", tone: "text-muted-foreground" },
-  { label: "Projection", value: "10 620 MAD", hint: "sous le budget", tone: "text-positive" },
-  { label: "Épargne", value: "23 %", hint: "objectif 20 %", tone: "text-positive" },
+const kpis = () => [
+  { label: t("Dépensé"), value: formatMAD(7840, { decimals: 0 }), hint: t("{pct} du budget", { pct: formatPercent(0.71, { decimals: 0 }) }), tone: "text-muted-foreground" },
+  { label: t("Reste / jour"), value: formatMAD(198, { decimals: 0 }), hint: t("sur {n} jours", { n: 16 }), tone: "text-muted-foreground" },
+  { label: t("Projection"), value: formatMAD(10620, { decimals: 0 }), hint: t("sous le budget"), tone: "text-positive" },
+  { label: t("Épargne"), value: formatPercent(0.23, { decimals: 0 }), hint: t("objectif {pct}", { pct: formatPercent(0.2, { decimals: 0 }) }), tone: "text-positive" },
 ];
 
 const CATEGORIES = [
@@ -31,10 +34,10 @@ export function ProductPreview() {
 
   return (
     <figure className="rounded-3xl border bg-subtle p-2 shadow-showcase sm:p-4">
-      <figcaption className="sr-only">Aperçu du tableau de bord budget : indicateurs du mois, courbe des dépenses cumulées et répartition par catégorie.</figcaption>
+      <figcaption className="sr-only">{t("Aperçu du tableau de bord budget : indicateurs du mois, courbe des dépenses cumulées et répartition par catégorie.")}</figcaption>
       <div aria-hidden="true" className="overflow-hidden rounded-2xl border bg-background">
         <div className="flex items-center justify-between border-b px-4 py-4 sm:px-6">
-          <span className="text-base font-semibold tracking-tight whitespace-nowrap">Décembre 2026</span>
+          <span className="text-base font-semibold tracking-tight whitespace-nowrap">{t("Décembre 2026")}</span>
           <span className="hidden gap-2 sm:flex">
             <span className="h-8 w-20 rounded-full bg-muted" />
             <span className="h-8 w-24 rounded-full bg-action" />
@@ -42,7 +45,7 @@ export function ProductPreview() {
         </div>
         <div className="grid gap-4 p-4 sm:p-6">
           <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
-            {KPIS.map((k) => (
+            {kpis().map((k) => (
               <div key={k.label} className="rounded-xl border p-4">
                 <p className="eyebrow text-muted-foreground">{k.label}</p>
                 <p className="font-display mt-2 text-xl tabular sm:text-2xl">{k.value}</p>
@@ -52,11 +55,11 @@ export function ProductPreview() {
           </div>
           <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
             <div className="flex flex-col rounded-xl border p-4 sm:p-6">
-              <p className="text-base font-semibold tracking-tight">Dépenses cumulées</p>
-              <p className="text-sm text-muted-foreground">Rythme réel et rythme idéal du budget</p>
+              <p className="text-base font-semibold tracking-tight">{t("Dépenses cumulées")}</p>
+              <p className="text-sm text-muted-foreground">{t("Rythme réel et rythme idéal du budget")}</p>
               <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-40 w-full flex-1 sm:h-48" preserveAspectRatio="none">
-                {[0.25, 0.5, 0.75].map((t) => (
-                  <line key={t} x1={0} x2={w} y1={h * t} y2={h * t} stroke="var(--chart-grid)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+                {[0.25, 0.5, 0.75].map((tx) => (
+                  <line key={tx} x1={0} x2={w} y1={h * tx} y2={h * tx} stroke="var(--chart-grid)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
                 ))}
                 <line x1={0} y1={h} x2={w} y2={y(22)} stroke="var(--chart-neutral)" strokeWidth={1.5} strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
                 <path d={area} fill="var(--brand)" opacity={0.1} />
@@ -65,11 +68,11 @@ export function ProductPreview() {
             </div>
             <div className="grid gap-4">
               <div className="rounded-xl border p-4 sm:p-6">
-                <p className="text-base font-semibold tracking-tight">Catégories</p>
+                <p className="text-base font-semibold tracking-tight">{t("Catégories")}</p>
                 <ul className="mt-4 space-y-2">
                   {CATEGORIES.map((c) => (
                     <li key={c.name} className="grid grid-cols-[6rem_1fr] items-center gap-2 text-sm">
-                      <span className="truncate text-muted-foreground">{c.name}</span>
+                      <span className="truncate text-muted-foreground">{t(c.name)}</span>
                       <span className="h-2 rounded-full bg-muted">
                         <span className="block h-2 rounded-full" style={{ width: `${c.share * 100 * 2}%`, maxWidth: "100%", backgroundColor: c.color }} />
                       </span>
@@ -78,7 +81,7 @@ export function ProductPreview() {
                 </ul>
               </div>
               <div className="hidden rounded-xl border p-4 sm:block sm:p-6">
-                <p className="text-base font-semibold tracking-tight">Calendrier</p>
+                <p className="text-base font-semibold tracking-tight">{t("Calendrier")}</p>
                 <div className="mt-4 grid grid-cols-7 gap-1">
                   {HEAT.map((v, i) => (
                     <span

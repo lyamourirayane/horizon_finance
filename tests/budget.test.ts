@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { setCurrentLocale } from "@/lib/i18n";
 import {
   averageMonthlyInvestment,
   calendarWeeks,
@@ -331,6 +332,8 @@ describe("données de démo", () => {
 });
 
 describe("CSV", () => {
+  beforeAll(() => setCurrentLocale("fr"));
+  afterAll(() => setCurrentLocale("en"));
   it("format Excel FR : ; et virgule décimale, échappement", () => {
     expect(csvNumber(1234.5)).toBe("1234,50");
     expect(toCSV([["a;b", 'il dit "ok"', 3.1]])).toBe('"a;b";"il dit ""ok""";3,10');
@@ -365,5 +368,12 @@ describe("correctifs phase 2", () => {
     const pace = computeInsights(data, defaultCategories(), "2026-04", "2026-04-10", { monthlyBudget: 9000, monthlyIncome: 0 }).find((i) => i.kind === "budget-pace");
     // 5500 / 9000 = 61 % à J+10/30 (prorata 33 %), mais projection = 4500 + 100 × 30 = 7500 < 9000.
     expect(pace).toMatchObject({ tone: "positive", value: 7500 });
+  });
+});
+
+describe("CSV anglais", () => {
+  it("séparateur virgule et point décimal", () => {
+    expect(toCSV([["Amount", 1234.5]], "en")).toBe("Amount,1234.50");
+    expect(toCSV([["a,b", 1]], "en")).toBe('"a,b",1.00');
   });
 });

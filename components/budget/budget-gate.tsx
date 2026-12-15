@@ -5,6 +5,7 @@ import { AlertTriangle, X } from "lucide-react";
 import { useAuthStore } from "@/lib/stores/auth-store";
 import { initBudgetStore, useBudgetStore } from "@/lib/stores/budget-store";
 import { Onboarding } from "./onboarding";
+import { t } from "@/lib/i18n";
 
 /**
  * Charge les données (côté client uniquement) et gère les états transverses :
@@ -29,10 +30,10 @@ export function BudgetGate({ children }: { children: React.ReactNode }) {
       {error ? (
         <div role="alert" className="mb-6 flex items-start gap-4 rounded-lg border border-negative/40 bg-negative/5 p-4 text-base">
           <AlertTriangle className="mt-1 size-4 shrink-0 text-negative" aria-hidden="true" />
-          <p className="flex-1">{error}</p>
+          <p className="flex-1">{t(error)}</p>
           <button type="button" onClick={dismissError} className="rounded p-1 text-muted-foreground hover:text-foreground">
             <X className="size-4" aria-hidden="true" />
-            <span className="sr-only">Fermer l&apos;alerte</span>
+            <span className="sr-only">{t("Fermer l'alerte")}</span>
           </button>
         </div>
       ) : null}
@@ -43,7 +44,7 @@ export function BudgetGate({ children }: { children: React.ReactNode }) {
 
 export function BudgetSkeleton() {
   return (
-    <div aria-busy="true" aria-label="Chargement" className="space-y-6">
+    <div aria-busy="true" aria-label={t("Chargement")} className="space-y-6">
       <div className="h-9 w-64 animate-pulse rounded-md bg-muted" />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (

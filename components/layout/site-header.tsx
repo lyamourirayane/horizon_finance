@@ -4,7 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountButton } from "@/components/auth/account-button";
-import { Button } from "@/components/ui/button";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -28,9 +29,9 @@ export function SiteHeader() {
         scrolled ? "border-border" : "border-transparent",
       )}
     >
-      <div className="mx-auto grid h-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-4 sm:px-6 md:px-8">
+      <div className="mx-auto grid h-full max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-6 px-4 sm:px-6 md:px-8">
         <Logo className="justify-self-start" />
-        <nav aria-label="Navigation principale" className="hidden md:block">
+        <nav aria-label={t("Navigation principale")} className="hidden justify-self-center md:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const active = isActive(pathname, item.href);
@@ -44,7 +45,7 @@ export function SiteHeader() {
                       active ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 </li>
               );
@@ -52,13 +53,9 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="col-start-3 flex items-center justify-self-end gap-1">
-          <AccountButton />
+          <LanguageSwitcher className="mr-1" />
           <ThemeToggle />
-          {pathname === "/" ? (
-            <Button asChild size="sm" className="ml-2 hidden sm:inline-flex">
-              <Link href="/budget">Ouvrir mon budget</Link>
-            </Button>
-          ) : null}
+          <AccountButton />
         </div>
       </div>
     </header>

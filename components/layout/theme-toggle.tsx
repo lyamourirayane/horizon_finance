@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { t } from "@/lib/i18n";
 import { useThemeStore } from "@/lib/stores/theme-store";
 
 /**
@@ -14,12 +15,12 @@ export function ThemeToggle() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="ghost" size="icon-sm" onClick={toggleTheme} aria-label="Basculer le thème clair / sombre">
+        <Button variant="ghost" size="icon-sm" onClick={toggleTheme} aria-label={t("Basculer le thème clair / sombre")}>
           <Moon className="dark:hidden" />
           <Sun className="hidden dark:block" />
         </Button>
       </TooltipTrigger>
-      <TooltipContent>Thème clair / sombre</TooltipContent>
+      <TooltipContent>{t("Thème clair / sombre")}</TooltipContent>
     </Tooltip>
   );
 }

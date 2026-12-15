@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Label } from "./label";
+import { t } from "@/lib/i18n";
 
 /** Libellé + contrôle + aide/erreur, correctement reliés pour les lecteurs d'écran. */
 export function Field({
@@ -24,7 +25,7 @@ export function Field({
       {children}
       {error ? (
         <p id={`${id}-error`} role="alert" className="text-sm text-negative">
-          {error}
+          {t(error)}
         </p>
       ) : hint ? (
         <p id={`${id}-hint`} className="text-sm text-muted-foreground">

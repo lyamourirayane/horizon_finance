@@ -5,13 +5,14 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
+import { t } from "@/lib/i18n";
 
 export function ConfirmDialog({
   open,
   onOpenChange,
   title,
   description,
-  confirmLabel = "Confirmer",
+  confirmLabel,
   destructive = false,
   onConfirm,
 }: {
@@ -33,7 +34,7 @@ export function ConfirmDialog({
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Annuler
+            {t("Annuler")}
           </Button>
           <Button
             variant={destructive ? "destructive" : "default"}
@@ -48,7 +49,7 @@ export function ConfirmDialog({
               }
             }}
           >
-            {confirmLabel}
+            {confirmLabel ?? t("Confirmer")}
           </Button>
         </DialogFooter>
       </DialogContent>

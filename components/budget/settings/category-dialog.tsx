@@ -7,12 +7,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CATEGORY_COLORS } from "@/config/presets";
+import { CATEGORY_COLORS, categoryName } from "@/config/presets";
 import { formatNumber, parseAmount } from "@/lib/format";
 import { createId } from "@/lib/id";
 import { categorySchema, firstIssue, TYPE_LABELS, type Category, type TransactionType } from "@/lib/schemas/budget";
 import { cn } from "@/lib/utils";
 import { CategoryIcon, ICON_KEYS } from "../category-icon";
+import { t } from "@/lib/i18n";
 
 export function CategoryDialog({
   open,
@@ -38,7 +39,7 @@ export function CategoryDialog({
 }
 
 function CategoryForm({ category, type, onSave, onCancel }: { category: Category | null; type: TransactionType; onSave: (c: Category) => void; onCancel: () => void }) {
-  const [name, setName] = React.useState(category?.name ?? "");
+  const [name, setName] = React.useState(category ? categoryName(category) : "");
   const [icon, setIcon] = React.useState(category?.icon ?? "ellipsis");
   const [color, setColor] = React.useState(category?.color ?? CATEGORY_COLORS[0]);
   const [budget, setBudget] = React.useState(category?.monthlyBudget ? formatNumber(category.monthlyBudget, { minDecimals: 0 }) : "");
@@ -64,19 +65,19 @@ function CategoryForm({ category, type, onSave, onCancel }: { category: Category
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
       <DialogHeader>
-        <DialogTitle>{category ? "Modifier la catégorie" : "Nouvelle catégorie"}</DialogTitle>
-        <DialogDescription>Type : {TYPE_LABELS[catType]}</DialogDescription>
+        <DialogTitle>{category ? t("Modifier la catégorie") : t("Nouvelle catégorie")}</DialogTitle>
+        <DialogDescription>{t("Type : {type}", { type: t(TYPE_LABELS[catType]) })}</DialogDescription>
       </DialogHeader>
-      <Field id="cat-name" label="Nom" error={error}>
+      <Field id="cat-name" label={t("Nom")} error={error}>
         <Input id="cat-name" autoFocus maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
       {catType === "expense" ? (
-        <Field id="cat-budget" label="Budget mensuel (MAD)" hint="Facultatif : affiche une barre de progression pour cette catégorie.">
+        <Field id="cat-budget" label={t("Budget mensuel (MAD)")} hint={t("Facultatif : affiche une barre de progression pour cette catégorie.")}>
           <Input id="cat-budget" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} />
         </Field>
       ) : null}
       <div className="space-y-2">
-        <Label id="cat-color-label">Couleur</Label>
+        <Label id="cat-color-label">{t("Couleur")}</Label>
         <ToggleGroup.Root type="single" value={color} onValueChange={(v) => v && setColor(v)} aria-labelledby="cat-color-label" className="flex flex-wrap gap-2">
           {CATEGORY_COLORS.map((c) => (
             <ToggleGroup.Item
@@ -90,7 +91,7 @@ function CategoryForm({ category, type, onSave, onCancel }: { category: Category
         </ToggleGroup.Root>
       </div>
       <div className="space-y-2">
-        <Label id="cat-icon-label">Icône</Label>
+        <Label id="cat-icon-label">{t("Icône")}</Label>
         <ToggleGroup.Root type="single" value={icon} onValueChange={(v) => v && setIcon(v)} aria-labelledby="cat-icon-label" className="grid max-h-40 grid-cols-8 gap-1 overflow-y-auto rounded-lg border p-2">
           {ICON_KEYS.map((k) => (
             <ToggleGroup.Item
@@ -107,9 +108,9 @@ function CategoryForm({ category, type, onSave, onCancel }: { category: Category
       </div>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onCancel}>
-          Annuler
+          {t("Annuler")}
         </Button>
-        <Button type="submit">Enregistrer</Button>
+        <Button type="submit">{t("Enregistrer")}</Button>
       </DialogFooter>
     </form>
   );

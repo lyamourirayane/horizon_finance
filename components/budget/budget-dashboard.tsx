@@ -20,6 +20,7 @@ import { KpiRow } from "./kpi-row";
 import { MonthCalendar } from "./month-calendar";
 import { MonthSwitcher } from "./month-switcher";
 import { TransactionsTable } from "./transactions-table";
+import { t } from "@/lib/i18n";
 
 function isTypingTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
@@ -79,14 +80,14 @@ export function BudgetDashboard() {
         <MonthSwitcher month={month} currentMonth={currentMonth} onChange={setMonth} />
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" asChild>
-            <Link href="/budget/parametres" aria-label="Paramètres du budget" title="Paramètres">
+            <Link href="/budget/parametres" aria-label={t("Paramètres du budget")} title={t("Paramètres")}>
               <Settings2 />
             </Link>
           </Button>
           <Button onClick={openAdd} aria-keyshortcuts="N">
             <Plus aria-hidden="true" />
-            Ajouter
-            <kbd className="ml-1 hidden rounded border border-brand-foreground/30 px-1 text-xs font-normal sm:inline">N</kbd>
+            {t("Ajouter")}
+            <kbd className="ml-1 hidden rounded border border-brand-foreground/30 px-1 text-xs font-normal sm:inline">{t("N")}</kbd>
           </Button>
         </div>
       </div>
@@ -97,7 +98,7 @@ export function BudgetDashboard() {
 
       <HorizonCard transactions={transactions} currentMonth={currentMonth} />
 
-      <section aria-label="Calendrier">
+      <section aria-label={t("Calendrier")}>
         <MonthCalendar month={month} days={days} today={today} categories={catMap} onSelectDay={(date) => setSheet({ date })} />
       </section>
 
@@ -114,9 +115,9 @@ export function BudgetDashboard() {
         transactions={transactions}
         month={month}
         categories={categories}
-        onEdit={(t) => setSheet({ date: t.date, editId: t.id })}
-        onDelete={(t) => {
-          const removed = deleteTransaction(t.id);
+        onEdit={(tx) => setSheet({ date: tx.date, editId: tx.id })}
+        onDelete={(tx) => {
+          const removed = deleteTransaction(tx.id);
           if (removed) setUndo(removed);
         }}
       />
@@ -125,7 +126,7 @@ export function BudgetDashboard() {
 
       {undo ? (
         <div role="status" className="fixed inset-x-4 bottom-20 z-40 mx-auto flex max-w-sm items-center justify-between gap-4 rounded-lg border bg-popover px-4 py-2 text-base shadow-sm md:bottom-6">
-          <span>Opération supprimée.</span>
+          <span>{t("Opération supprimée.")}</span>
           <Button
             size="sm"
             variant="ghost"
@@ -134,7 +135,7 @@ export function BudgetDashboard() {
               setUndo(null);
             }}
           >
-            Annuler
+            {t("Annuler")}
           </Button>
         </div>
       ) : null}

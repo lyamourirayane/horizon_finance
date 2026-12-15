@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { t, tn } from "@/lib/i18n";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { ComparisonPoint } from "@/lib/finance/compound";
 import { formatCompactMAD, formatMAD } from "@/lib/format";
@@ -20,7 +21,7 @@ export function ComparisonChart({ data, series }: { data: ComparisonPoint[]; ser
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
           <CartesianGrid {...GRID_PROPS} />
-          <XAxis dataKey="year" {...AXIS_PROPS} interval="preserveStartEnd" minTickGap={20} tickFormatter={(y: number) => `${y} an${y > 1 ? "s" : ""}`} />
+          <XAxis dataKey="year" {...AXIS_PROPS} interval="preserveStartEnd" minTickGap={20} tickFormatter={(y: number) => tn(y, "{n} an", "{n} ans")} />
           <YAxis {...AXIS_PROPS} width={56} tickFormatter={(v: number) => formatCompactMAD(v, { currency: false })} />
           <Tooltip
             cursor={{ stroke: "var(--border)" }}
@@ -30,7 +31,7 @@ export function ComparisonChart({ data, series }: { data: ComparisonPoint[]; ser
               const rows = [...series]
                 .sort((a, b) => p[b.id] - p[a.id])
                 .map((s) => ({ label: s.label, value: formatMAD(p[s.id], { decimals: 0 }), color: s.color, dashed: Boolean(s.dash) }));
-              return <ChartTooltip title={p.year === 0 ? "Aujourd'hui" : `Après ${p.year} an${p.year > 1 ? "s" : ""}`} rows={rows} />;
+              return <ChartTooltip title={p.year === 0 ? t("Aujourd'hui") : tn(p.year, "Après {n} an", "Après {n} ans")} rows={rows} />;
             }}
           />
           {series.map((s) => (

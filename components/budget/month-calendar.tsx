@@ -8,6 +8,7 @@ import { calendarWeeks, heatmapCap, WEEKDAY_LABELS, type DayTotals, type MonthKe
 import { formatDateLong, formatMAD, formatNumber, type ISODate } from "@/lib/format";
 import type { Category } from "@/lib/schemas/budget";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 const MAX_DOTS = 4;
 
@@ -23,11 +24,11 @@ function heat(expense: number, max: number): React.CSSProperties | undefined {
 
 function dayLabel(d: DayTotals, isToday: boolean, isFuture: boolean): string {
   const parts = [formatDateLong(d.date)];
-  if (isToday) parts.push("aujourd'hui");
-  if (d.expense > 0) parts.push(`${formatMAD(d.expense)} ${isFuture ? "prévus" : "dépensés"}`);
-  if (d.investment > 0) parts.push(`${formatMAD(d.investment)} investis`);
-  if (d.income > 0) parts.push(`${formatMAD(d.income)} reçus`);
-  if (d.count === 0) parts.push("aucune opération");
+  if (isToday) parts.push(t("aujourd'hui"));
+  if (d.expense > 0) parts.push(t(isFuture ? "{amount} prévus" : "{amount} dépensés", { amount: formatMAD(d.expense) }));
+  if (d.investment > 0) parts.push(t("{amount} investis", { amount: formatMAD(d.investment) }));
+  if (d.income > 0) parts.push(t("{amount} reçus", { amount: formatMAD(d.income) }));
+  if (d.count === 0) parts.push(t("aucune opération"));
   return parts.join(", ");
 }
 
@@ -63,11 +64,11 @@ export function MonthCalendar({
   return (
     <>
       {/* ≥ sm : grille lundi → dimanche */}
-      <div className="hidden sm:block" role="group" aria-label="Calendrier du mois">
+      <div className="hidden sm:block" role="group" aria-label={t("Calendrier du mois")}>
         <div className="grid grid-cols-7 gap-2 pb-2">
           {WEEKDAY_LABELS.map((l) => (
             <div key={l} aria-hidden="true" className="px-2 text-sm font-medium text-muted-foreground">
-              {l}
+              {t(l)}
             </div>
           ))}
         </div>
@@ -119,7 +120,7 @@ export function MonthCalendar({
       </div>
 
       {/* < sm : liste verticale de jours */}
-      <ul className="divide-y rounded-lg border sm:hidden" aria-label="Jours du mois">
+      <ul className="divide-y rounded-lg border sm:hidden" aria-label={t("Jours du mois")}>
         {days.map((d) => {
           const isToday = d.date === today;
           const isFuture = d.date > today;

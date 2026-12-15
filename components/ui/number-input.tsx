@@ -4,6 +4,7 @@ import * as React from "react";
 import { formatNumber, parseAmount } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Input } from "./input";
+import { t } from "@/lib/i18n";
 
 export interface NumberInputProps extends Omit<React.ComponentProps<"input">, "value" | "onChange" | "type"> {
   value: number;
@@ -33,9 +34,9 @@ export function NumberInput({
 
   function validate(text: string): string | null {
     const n = parseAmount(text);
-    if (n === null) return "Nombre attendu";
-    if (integer && !Number.isInteger(n)) return "Nombre entier attendu";
-    if (n < min || n > max) return `Entre ${formatNumber(min, { decimals: 0 })} et ${formatNumber(max, { decimals: 0 })}${suffix ? ` ${suffix}` : ""}`;
+    if (n === null) return t("Nombre attendu");
+    if (integer && !Number.isInteger(n)) return t("Nombre entier attendu");
+    if (n < min || n > max) return t("Entre {min} et {max}", { min: formatNumber(min, { decimals: 0 }), max: formatNumber(max, { decimals: 0 }) }) + (suffix ? ` ${suffix}` : "");
     return null;
   }
 

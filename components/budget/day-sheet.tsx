@@ -11,6 +11,8 @@ import { useBudgetStore } from "@/lib/stores/budget-store";
 import { cn } from "@/lib/utils";
 import { CategoryBadge } from "./category-icon";
 import { TransactionForm } from "./transaction-form";
+import { t } from "@/lib/i18n";
+import { categoryName } from "@/config/presets";
 
 export interface DaySheetState {
   date: ISODate;
@@ -37,13 +39,13 @@ export function DaySheet({
     () =>
       date
         ? transactions
-            .filter((t) => t.date === date)
+            .filter((tx) => tx.date === date)
             .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
         : [],
     [transactions, date],
   );
   const totals = totalsByType(dayTx);
-  const editing = state?.editId ? transactions.find((t) => t.id === state.editId) : undefined;
+  const editing = state?.editId ? transactions.find((tx) => tx.id === state.editId) : undefined;
   const catMap = React.useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories]);
 
   return (
@@ -64,12 +66,12 @@ export function DaySheet({
               <SheetDescription id="day-sheet-desc">
                 {dayTx.length === 0
                   ? date > today
-                    ? "Jour à venir : vous pouvez y saisir une dépense prévue."
-                    : "Aucune opération ce jour."
+                    ? t("Jour à venir : vous pouvez y saisir une dépense prévue.")
+                    : t("Aucune opération ce jour.")
                   : [
-                      totals.expense > 0 && `${formatMAD(totals.expense)} dépensés`,
-                      totals.investment > 0 && `${formatMAD(totals.investment)} investis`,
-                      totals.income > 0 && `${formatMAD(totals.income)} reçus`,
+                      totals.expense > 0 && t("{amount} dépensés", { amount: formatMAD(totals.expense) }),
+                      totals.investment > 0 && t("{amount} investis", { amount: formatMAD(totals.investment) }),
+                      totals.income > 0 && t("{amount} reçus", { amount: formatMAD(totals.income) }),
                     ]
                       .filter(Boolean)
                       .join(" · ")}
@@ -95,7 +97,7 @@ export function DaySheet({
 
               {undo ? (
                 <div role="status" className="flex items-center justify-between rounded-lg border bg-subtle px-4 py-2 text-base">
-                  <span>Opération supprimée.</span>
+                  <span>{t("Opération supprimée.")}</span>
                   <Button
                     size="sm"
                     variant="ghost"
@@ -104,43 +106,43 @@ export function DaySheet({
                       setUndo(null);
                     }}
                   >
-                    Annuler
+                    {t("Annuler")}
                   </Button>
                 </div>
               ) : null}
 
               {dayTx.length > 0 ? (
-                <section aria-label="Opérations du jour" className="space-y-2">
-                  <h3 className="text-sm font-medium text-muted-foreground">Opérations du jour</h3>
+                <section aria-label={t("Opérations du jour")} className="space-y-2">
+                  <h3 className="text-sm font-medium text-muted-foreground">{t("Opérations du jour")}</h3>
                   <ul className="divide-y rounded-lg border">
-                    {dayTx.map((t) => {
-                      const cat = catMap.get(t.categoryId);
+                    {dayTx.map((tx) => {
+                      const cat = catMap.get(tx.categoryId);
                       return (
-                        <li key={t.id} className={cn("flex items-center gap-4 px-4 py-2", t.id === editing?.id && "bg-brand-soft")}>
+                        <li key={tx.id} className={cn("flex items-center gap-4 px-4 py-2", tx.id === editing?.id && "bg-brand-soft")}>
                           <CategoryBadge icon={cat?.icon ?? "ellipsis"} color={cat?.color ?? "#78716c"} />
                           <div className="min-w-0 flex-1">
                             <p className="flex items-center gap-2 truncate text-base">
-                              {cat?.name ?? "Catégorie supprimée"}
-                              {t.recurringId ? <Repeat className="size-3 text-muted-foreground" aria-label="Récurrent" /> : null}
+                              {cat ? categoryName(cat) : t("Catégorie supprimée")}
+                              {tx.recurringId ? <Repeat className="size-3 text-muted-foreground" aria-label={t("Récurrent")} /> : null}
                             </p>
                             <p className="truncate text-sm text-muted-foreground">
-                              {[t.note, t.paymentMethod && PAYMENT_LABELS[t.paymentMethod]].filter(Boolean).join(" · ") || "—"}
+                              {[tx.note, tx.paymentMethod && t(PAYMENT_LABELS[tx.paymentMethod])].filter(Boolean).join(" · ") || "—"}
                             </p>
                           </div>
-                          <AmountText transaction={t} />
+                          <AmountText transaction={tx} />
                           <div className="flex shrink-0">
-                            <IconAction label="Modifier" onClick={() => onOpenChange({ date, editId: t.id })}>
+                            <IconAction label={t("Modifier")} onClick={() => onOpenChange({ date, editId: tx.id })}>
                               <Pencil />
                             </IconAction>
-                            <IconAction label="Dupliquer" onClick={() => duplicateTransaction(t.id)}>
+                            <IconAction label={t("Dupliquer")} onClick={() => duplicateTransaction(tx.id)}>
                               <Copy />
                             </IconAction>
                             <IconAction
-                              label="Supprimer"
+                              label={t("Supprimer")}
                               onClick={() => {
-                                const removed = deleteTransaction(t.id);
+                                const removed = deleteTransaction(tx.id);
                                 if (removed) setUndo(removed);
-                                if (t.id === editing?.id) onOpenChange({ date });
+                                if (tx.id === editing?.id) onOpenChange({ date });
                               }}
                             >
                               <Trash2 />

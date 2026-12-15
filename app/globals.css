@@ -294,3 +294,8 @@
     transform: translateX(0);
   }
 }
+
+/* Langue enregistrée ≠ anglais : contenu masqué le temps de la bascule (cf. localeInitScript, max 1,5 s). */
+html[data-locale-pending] body {
+  opacity: 0;
+}

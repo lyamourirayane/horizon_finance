@@ -8,13 +8,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Segmented } from "@/components/ui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { formatNumber, parseAmount, type ISODate } from "@/lib/format";
+import { formatMAD, formatNumber, parseAmount, type ISODate } from "@/lib/format";
 import {
   firstIssue, PAYMENT_LABELS, PAYMENT_METHODS, transactionInputSchema, TYPE_LABELS,
   type Category, type PaymentMethod, type Transaction, type TransactionInput, type TransactionType,
 } from "@/lib/schemas/budget";
 import { cn } from "@/lib/utils";
 import { CategoryIcon } from "./category-icon";
+import { t } from "@/lib/i18n";
+import { categoryName } from "@/config/presets";
 
 const NO_METHOD = "none";
 
@@ -65,7 +67,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
       paymentMethod: method === NO_METHOD ? undefined : method,
     };
     if (parsedAmount === null) {
-      setError("Saisissez un montant.");
+      setError(t("Saisissez un montant."));
       amountRef.current?.focus();
       return;
     }
@@ -79,7 +81,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
     onSubmit(parsed.data);
     if (!editing) {
       const cat = active.find((c) => c.id === categoryId);
-      setLastAdded(`${formatNumber(parsed.data.amount)} MAD ajoutés · ${cat?.name ?? ""}`);
+      setLastAdded(`${t("{amount} ajoutés", { amount: formatMAD(parsed.data.amount) })} · ${cat ? categoryName(cat) : ""}`);
       setAmount("");
       setNote("");
       amountRef.current?.focus();
@@ -87,16 +89,16 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4" noValidate aria-label={editing ? "Modifier l'opération" : "Ajouter une opération"}>
+    <form onSubmit={submit} className="space-y-4" noValidate aria-label={editing ? t("Modifier l'opération") : t("Ajouter une opération")}>
       <Segmented
-        label="Type d'opération"
+        label={t("Type d'opération")}
         value={type}
         onValueChange={changeType}
         className="w-full"
-        options={(["expense", "investment", "income"] as const).map((t) => ({ value: t, label: TYPE_LABELS[t] }))}
+        options={(["expense", "investment", "income"] as const).map((tx) => ({ value: tx, label: t(TYPE_LABELS[tx]) }))}
       />
 
-      <Field id="tx-amount" label="Montant (MAD)" error={error}>
+      <Field id="tx-amount" label={t("Montant (MAD)")} error={error}>
         <Input
           id="tx-amount"
           ref={amountRef}
@@ -116,9 +118,9 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
       </Field>
 
       <div className="space-y-2">
-        <Label id="tx-category-label">Catégorie</Label>
+        <Label id="tx-category-label">{t("Catégorie")}</Label>
         {visible.length === 0 ? (
-          <p className="text-base text-muted-foreground">Aucune catégorie active pour ce type. Ajoutez-en une dans les paramètres.</p>
+          <p className="text-base text-muted-foreground">{t("Aucune catégorie active pour ce type. Ajoutez-en une dans les paramètres.")}</p>
         ) : (
           <ToggleGroup.Root
             type="single"
@@ -131,7 +133,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
               <ToggleGroup.Item
                 key={c.id}
                 value={c.id}
-                title={c.name}
+                title={categoryName(c)}
                 className={cn(
                   "flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg border px-1 py-2 text-center text-xs leading-tight transition-colors",
                   "text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -141,7 +143,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
                 <span style={{ color: c.color }}>
                   <CategoryIcon icon={c.icon} className="size-4.5" />
                 </span>
-                <span className="line-clamp-2">{c.name}</span>
+                <span className="line-clamp-2">{categoryName(c)}</span>
               </ToggleGroup.Item>
             ))}
           </ToggleGroup.Root>
@@ -149,19 +151,19 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <Field id="tx-date" label="Date">
+        <Field id="tx-date" label={t("Date")}>
           <Input id="tx-date" type="date" value={txDate} onChange={(e) => e.target.value && setTxDate(e.target.value)} />
         </Field>
-        <Field id="tx-method" label="Moyen de paiement">
+        <Field id="tx-method" label={t("Moyen de paiement")}>
           <Select value={method} onValueChange={(v) => setMethod(v as PaymentMethod | typeof NO_METHOD)}>
             <SelectTrigger id="tx-method">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={NO_METHOD}>Non précisé</SelectItem>
+              <SelectItem value={NO_METHOD}>{t("Non précisé")}</SelectItem>
               {PAYMENT_METHODS.map((m) => (
                 <SelectItem key={m} value={m}>
-                  {PAYMENT_LABELS[m]}
+                  {t(PAYMENT_LABELS[m])}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -169,18 +171,18 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
         </Field>
       </div>
 
-      <Field id="tx-note" label="Note (facultatif)">
-        <Input id="tx-note" maxLength={200} placeholder="Ex. Marché, déjeuner…" value={note} onChange={(e) => setNote(e.target.value)} />
+      <Field id="tx-note" label={t("Note (facultatif)")}>
+        <Input id="tx-note" maxLength={200} placeholder={t("Ex. Marché, déjeuner…")} value={note} onChange={(e) => setNote(e.target.value)} />
       </Field>
 
       <div className="flex items-center gap-2">
         <Button type="submit" className="flex-1">
-          {editing ? "Enregistrer" : "Ajouter"}
-          <kbd className="ml-1 hidden rounded border border-brand-foreground/30 px-1 text-xs font-normal sm:inline">Entrée</kbd>
+          {editing ? t("Enregistrer") : t("Ajouter")}
+          <kbd className="ml-1 hidden rounded border border-brand-foreground/30 px-1 text-xs font-normal sm:inline">{t("Entrée")}</kbd>
         </Button>
         {editing && onCancelEdit ? (
           <Button type="button" variant="outline" onClick={onCancelEdit}>
-            Annuler
+            {t("Annuler")}
           </Button>
         ) : null}
       </div>

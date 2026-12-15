@@ -10,6 +10,7 @@ import { backupFileSchema, firstIssue, type BackupFile, type BudgetData } from "
 import { CURRENT_SCHEMA_VERSION, migrate } from "@/lib/storage/local-repository";
 import { useBudgetStore } from "@/lib/stores/budget-store";
 import { ConfirmDialog } from "../confirm-dialog";
+import { t } from "@/lib/i18n";
 
 type Pending = { kind: "import"; data: BudgetData; count: number } | { kind: "demo" } | { kind: "reset" } | null;
 
@@ -42,18 +43,18 @@ export function DataManager() {
     try {
       const json: unknown = JSON.parse(await file.text());
       const envelope = backupFileSchema.pick({ app: true, kind: true, schemaVersion: true }).safeParse(json);
-      if (!envelope.success) throw new Error("Ce fichier n'est pas une sauvegarde Horizon.");
+      if (!envelope.success) throw new Error(t("Ce fichier n'est pas une sauvegarde Horizon."));
       const data = migrate({ schemaVersion: envelope.data.schemaVersion, data: (json as { data: unknown }).data });
       setPending({ kind: "import", data, count: data.transactions.length });
     } catch (error) {
       const text =
         error instanceof SyntaxError
-          ? "Fichier JSON illisible."
+          ? t("Fichier JSON illisible.")
           : error && typeof error === "object" && "issues" in error
-            ? `Sauvegarde invalide : ${firstIssue(error as Parameters<typeof firstIssue>[0])}`
+            ? t("Sauvegarde invalide : {issue}", { issue: t(firstIssue(error as Parameters<typeof firstIssue>[0])) })
             : error instanceof Error
               ? error.message
-              : "Import impossible.";
+              : t("Import impossible.");
       setMessage({ tone: "error", text });
     }
   }
@@ -62,18 +63,18 @@ export function DataManager() {
     <div className="grid gap-4 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>Sauvegarde et export</CardTitle>
-          <CardDescription className="text-sm">Vos données restent sur cet appareil (navigateur). Exportez-les régulièrement.</CardDescription>
+          <CardTitle>{t("Sauvegarde et export")}</CardTitle>
+          <CardDescription className="text-sm">{t("Vos données restent sur cet appareil (navigateur). Exportez-les régulièrement.")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
           <Button variant="outline" className="justify-start" onClick={exportJSON}>
-            <FileJson aria-hidden="true" /> Exporter une sauvegarde (JSON)
+            <FileJson aria-hidden="true" /> {t("Exporter une sauvegarde (JSON)")}
           </Button>
           <Button variant="outline" className="justify-start" onClick={exportCSV} disabled={count === 0}>
-            <Download aria-hidden="true" /> Exporter les opérations (CSV)
+            <Download aria-hidden="true" /> {t("Exporter les opérations (CSV)")}
           </Button>
           <Button variant="outline" className="justify-start" onClick={() => fileRef.current?.click()}>
-            <Upload aria-hidden="true" /> Importer une sauvegarde…
+            <Upload aria-hidden="true" /> {t("Importer une sauvegarde…")}
           </Button>
           <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
           <p aria-live="polite" className={message?.tone === "error" ? "text-sm text-negative" : "text-sm text-positive"}>
@@ -84,15 +85,15 @@ export function DataManager() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Démo et réinitialisation</CardTitle>
-          <CardDescription className="text-sm">Ces actions remplacent toutes vos données actuelles.</CardDescription>
+          <CardTitle>{t("Démo et réinitialisation")}</CardTitle>
+          <CardDescription className="text-sm">{t("Ces actions remplacent toutes vos données actuelles.")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
           <Button variant="outline" className="justify-start" onClick={() => setPending({ kind: "demo" })}>
-            <Sparkles aria-hidden="true" /> Charger des données de démo (3 mois)
+            <Sparkles aria-hidden="true" /> {t("Charger des données de démo (3 mois)")}
           </Button>
           <Button variant="outline" className="justify-start text-negative hover:text-negative" onClick={() => setPending({ kind: "reset" })}>
-            <RotateCcw aria-hidden="true" /> Réinitialiser Horizon
+            <RotateCcw aria-hidden="true" /> {t("Réinitialiser Horizon")}
           </Button>
         </CardContent>
       </Card>
@@ -100,24 +101,24 @@ export function DataManager() {
       <ConfirmDialog
         open={pending !== null}
         onOpenChange={(o) => !o && setPending(null)}
-        title={pending?.kind === "import" ? "Importer cette sauvegarde ?" : pending?.kind === "demo" ? "Charger les données de démo ?" : "Tout réinitialiser ?"}
+        title={pending?.kind === "import" ? t("Importer cette sauvegarde ?") : pending?.kind === "demo" ? t("Charger les données de démo ?") : t("Tout réinitialiser ?")}
         description={
           pending?.kind === "import"
-            ? `La sauvegarde contient ${pending.count} opération(s). Elle remplacera vos ${count} opération(s) actuelle(s).`
+            ? t("La sauvegarde contient {n} opération(s). Elle remplacera vos {count} opération(s) actuelle(s).", { n: pending.count, count })
             : pending?.kind === "demo"
-              ? `Vos ${count} opération(s) actuelle(s) seront remplacées par 3 mois de données fictives. Exportez une sauvegarde avant si besoin.`
-              : "Toutes vos opérations, catégories et réglages seront supprimés de cet appareil. Action irréversible."
+              ? t("Vos {count} opération(s) actuelle(s) seront remplacées par 3 mois de données fictives. Exportez une sauvegarde avant si besoin.", { count })
+              : t("Toutes vos opérations, catégories et réglages seront supprimés de cet appareil. Action irréversible.")
         }
-        confirmLabel={pending?.kind === "import" ? "Importer" : pending?.kind === "demo" ? "Charger la démo" : "Tout effacer"}
+        confirmLabel={pending?.kind === "import" ? t("Importer") : pending?.kind === "demo" ? t("Charger la démo") : t("Tout effacer")}
         destructive={pending?.kind !== "import"}
         onConfirm={async () => {
           if (!pending) return;
           if (pending.kind === "import") {
             await importData(pending.data);
-            setMessage({ tone: "ok", text: `${pending.count} opération(s) importée(s).` });
+            setMessage({ tone: "ok", text: t("{n} opération(s) importée(s).", { n: pending.count }) });
           } else if (pending.kind === "demo") {
             await loadDemo();
-            setMessage({ tone: "ok", text: "Données de démo chargées." });
+            setMessage({ tone: "ok", text: t("Données de démo chargées.") });
           } else {
             await reset();
           }

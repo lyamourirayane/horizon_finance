@@ -5,6 +5,7 @@ import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, 
 import type { MonthlyPoint } from "@/lib/finance/budget";
 import { capitalize, formatCompactMAD, formatMAD, formatMonthShort, formatMonthYear, formatPercent } from "@/lib/format";
 import { AXIS_PROPS, ChartCard, ChartLegend, ChartTooltip, GRID_PROPS, useHiddenSeries, type LegendItem, type TooltipRow } from "./chart-kit";
+import { t } from "@/lib/i18n";
 
 const LEGEND: LegendItem[] = [
   { key: "expense", label: "Dépenses", color: "var(--chart-neutral)" },
@@ -18,7 +19,7 @@ export function MonthlyChart({ data, selectedMonth }: { data: MonthlyPoint[]; se
   const rates = data.map((d) => d.savingsRate).filter((r): r is number => r !== null);
   const minRate = Math.min(0, ...rates);
   return (
-    <ChartCard title="Évolution sur 12 mois" description="Consommation vs investissement, et taux d'épargne (axe de droite).">
+    <ChartCard title={t("Évolution sur 12 mois")} description={t("Consommation vs investissement, et taux d'épargne (axe de droite).")}>
       <ChartLegend items={LEGEND} hidden={hidden} onToggle={toggle} />
       <div className="mt-2 h-60">
         <ResponsiveContainer width="100%" height="100%">
@@ -60,7 +61,7 @@ export function MonthlyChart({ data, selectedMonth }: { data: MonthlyPoint[]; se
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      <p className="sr-only">Mois sélectionné : {formatMonthYear(`${selectedMonth}-01`)}</p>
+      <p className="sr-only">{t("Mois sélectionné : {month}", { month: formatMonthYear(`${selectedMonth}-01`) })}</p>
     </ChartCard>
   );
 }

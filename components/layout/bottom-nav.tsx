@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, isActive } from "./nav-items";
 
@@ -10,7 +11,7 @@ export function BottomNav() {
   const pathname = usePathname();
   return (
     <nav
-      aria-label="Navigation principale"
+      aria-label={t("Navigation principale")}
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="grid h-16 grid-cols-3">
@@ -27,7 +28,7 @@ export function BottomNav() {
                 )}
               >
                 <item.icon className="size-5" aria-hidden="true" />
-                {item.shortLabel}
+                {t(item.shortLabel)}
               </Link>
             </li>
           );

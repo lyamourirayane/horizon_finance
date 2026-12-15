@@ -3,6 +3,7 @@
  * (cadre à Casablanca, ~16 000 MAD nets). Générateur pseudo-aléatoire à graine : même `today`
  * et même graine ⇒ mêmes données (tests reproductibles).
  */
+import { t } from "@/lib/i18n";
 import { defaultCategories } from "@/config/presets";
 import type { ISODate } from "@/lib/format";
 import { generateRecurringForMonth } from "@/lib/finance/recurring";
@@ -53,7 +54,7 @@ export function generateDemoData(today: ISODate, seed = 20261214): BudgetData {
     type: RecurringRule["type"],
     categoryId: string,
     dayOfMonth: number,
-  ): RecurringRule => ({ id, label, amount, type, categoryId, dayOfMonth, startDate, active: true });
+  ): RecurringRule => ({ id, label: t(label), amount, type, categoryId, dayOfMonth, startDate, active: true });
 
   const recurring: RecurringRule[] = [
     rule("rec-loyer", "Loyer", 4500, "expense", "cat-logement", 1),
@@ -73,7 +74,7 @@ export function generateDemoData(today: ISODate, seed = 20261214): BudgetData {
     categoryId: string,
     note?: string,
     paymentMethod?: PaymentMethod,
-  ) => transactions.push({ id: makeId(), date, amount, type, categoryId, note, paymentMethod, createdAt: now });
+  ) => transactions.push({ id: makeId(), date, amount, type, categoryId, note: note === undefined ? undefined : t(note), paymentMethod, createdAt: now });
 
   for (let m = 0; m < 3; m++) {
     const month = shiftMonth(firstMonth, m);

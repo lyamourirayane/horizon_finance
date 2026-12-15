@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { setCurrentLocale } from "@/lib/i18n";
 import {
   formatCompactMAD,
   formatDate,
@@ -11,6 +12,10 @@ import {
   parseAmount,
   toISODate,
 } from "@/lib/format";
+
+// Les cas historiques sont en français ; l'anglais (langue par défaut) est testé à la fin.
+beforeAll(() => setCurrentLocale("fr"));
+afterAll(() => setCurrentLocale("en"));
 
 /** Remplace les espaces insécables par des espaces simples et "−" par "-" pour lisibilité des tests. */
 const plain = (s: string) => s.replace(/[  ]/g, " ").replace(/−/g, "-");
@@ -100,5 +105,26 @@ describe("dates", () => {
     expect(isISODate("2028-02-29")).toBe(true);
     expect(isISODate("2026-13-01")).toBe(false);
     expect(formatDate("pas une date")).toBe("—");
+  });
+});
+
+describe("anglais (langue par défaut)", () => {
+  it("nombres, montants, pourcentages", () => {
+    expect(plain(formatNumber(1234567.5, { locale: "en" }))).toBe("1,234,567.50");
+    expect(plain(formatMAD(12500, { locale: "en" }))).toBe("12,500.00 MAD");
+    expect(formatPercent(0.0525, { locale: "en" })).toBe("5.25%");
+    expect(plain(formatCompactMAD(12500, { locale: "en" }))).toBe("12.5k MAD");
+    expect(plain(formatCompactMAD(2_100_000_000, { locale: "en" }))).toBe("2.1B MAD");
+    expect(plain(formatNumber(-1500, { locale: "en" }))).toBe("-1,500.00");
+  });
+  it("dates", () => {
+    expect(formatDate("2026-12-14", "en")).toBe("Mon, Dec 14, 2026");
+    expect(formatMonthYear("2026-12-14", "en")).toBe("December 2026");
+  });
+  it("saisie : virgule de milliers en anglais, décimale sinon", () => {
+    expect(parseAmount("1,500", "en")).toBe(1500);
+    expect(parseAmount("1,250,000.50", "en")).toBe(1250000.5);
+    expect(parseAmount("1,5", "en")).toBe(1.5);
+    expect(parseAmount("1,500", "fr")).toBe(1.5);
   });
 });

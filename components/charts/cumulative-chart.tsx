@@ -5,6 +5,7 @@ import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip,
 import type { CumulativePoint } from "@/lib/finance/budget";
 import { formatCompactMAD, formatDayMonth, formatMAD } from "@/lib/format";
 import { AXIS_PROPS, ChartCard, ChartLegend, ChartTooltip, GRID_PROPS, useHiddenSeries, type LegendItem } from "./chart-kit";
+import { t } from "@/lib/i18n";
 
 const LEGEND: LegendItem[] = [
   { key: "actual", label: "Dépenses cumulées", color: "var(--brand)" },
@@ -16,8 +17,8 @@ export function CumulativeChart({ data, budget }: { data: CumulativePoint[]; bud
   const { hidden, toggle } = useHiddenSeries();
   return (
     <ChartCard
-      title="Cumul des dépenses du mois"
-      description={budget > 0 ? `Comparé à un rythme régulier jusqu'à ${formatMAD(budget, { decimals: 0 })}.` : "Définissez un budget pour afficher la droite idéale."}
+      title={t("Cumul des dépenses du mois")}
+      description={budget > 0 ? t("Comparé à un rythme régulier jusqu'à {amount}.", { amount: formatMAD(budget, { decimals: 0 }) }) : t("Définissez un budget pour afficher la droite idéale.")}
     >
       <ChartLegend items={budget > 0 ? LEGEND : LEGEND.slice(0, 1)} hidden={hidden} onToggle={toggle} />
       <div className="mt-2 h-60">
@@ -39,7 +40,7 @@ export function CumulativeChart({ data, budget }: { data: CumulativePoint[]; bud
                   <ChartTooltip
                     title={formatDayMonth(p.date)}
                     rows={rows}
-                    footer={gap === null ? undefined : gap > 0 ? `${formatMAD(gap)} au-dessus du rythme` : `${formatMAD(-gap)} sous le rythme`}
+                    footer={gap === null ? undefined : gap > 0 ? t("{amount} au-dessus du rythme", { amount: formatMAD(gap) }) : t("{amount} sous le rythme", { amount: formatMAD(-gap) })}
                   />
                 );
               }}

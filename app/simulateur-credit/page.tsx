@@ -3,8 +3,8 @@ import { PageHeader } from "@/components/layout/page-header";
 import { LoanSimulator } from "@/components/simulators/loan/loan-simulator";
 
 export const metadata: Metadata = {
-  title: "Simulateur de crédit",
-  description: "Mensualité, coût total, TAEG et tableau d'amortissement, TVA sur intérêts comprise.",
+  title: "Loan simulator",
+  description: "Monthly payment, total cost, APR and full amortization schedule, VAT on interest included.",
 };
 
 export default function LoanSimulatorPage() {

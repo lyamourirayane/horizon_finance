@@ -3,8 +3,8 @@ import { AccountPage } from "@/components/auth/account-page";
 import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
-  title: "Compte",
-  description: "Connexion Google et synchronisation de votre budget.",
+  title: "Account",
+  description: "Sign in and sync your budget across devices.",
 };
 
 export default function ComptePage() {

@@ -2,6 +2,7 @@
  * Valeurs par défaut et référentiels d'Horizon.
  * Phase 2 : catégories et réglages du budget. (Phase 3 : taux de référence, inflation.)
  */
+import { t } from "@/lib/i18n";
 import type { Category, Settings, TransactionType } from "@/lib/schemas/budget";
 
 /** Palette catégorielle : teintes moyennes, lisibles en pastille sur fond clair ET sombre. */
@@ -46,6 +47,16 @@ export const DEFAULT_CATEGORIES: DefaultCategory[] = [
   { id: "cat-freelance", name: "Freelance", icon: "laptop", color: "#06b6d4", type: "income" },
   { id: "cat-autre-revenu", name: "Autre", icon: "banknote", color: "#78716c", type: "income" },
 ];
+
+const DEFAULT_NAMES = new Map(DEFAULT_CATEGORIES.map((c) => [c.id, c.name]));
+
+/**
+ * Nom affiché d'une catégorie. Les catégories par défaut sont stockées sous leur nom source (français) :
+ * tant que l'utilisateur ne les renomme pas, elles s'affichent dans la langue de l'interface.
+ */
+export function categoryName(category: Pick<Category, "id" | "name">): string {
+  return DEFAULT_NAMES.get(category.id) === category.name ? t(category.name) : category.name;
+}
 
 export function defaultCategories(): Category[] {
   return DEFAULT_CATEGORIES.map((c) => ({ ...c, archived: false }));

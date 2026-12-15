@@ -7,6 +7,7 @@
  * Les données sont validées par Zod après migration. Données corrompues : on les met de côté
  * sous une clé de secours (jamais de perte silencieuse) et on repart d'un état vide.
  */
+import { t } from "@/lib/i18n";
 import { budgetDataSchema, type BudgetData } from "@/lib/schemas/budget";
 import { emptyBudgetData, type Repository } from "./repository";
 
@@ -28,11 +29,11 @@ interface StoredEnvelope {
 export function migrate(envelope: StoredEnvelope): BudgetData {
   let { schemaVersion: version, data } = envelope;
   if (version > CURRENT_SCHEMA_VERSION) {
-    throw new Error(`Données créées par une version plus récente d'Horizon (v${version}).`);
+    throw new Error(t("Données créées par une version plus récente d'Horizon (v{version}).", { version }));
   }
   while (version < CURRENT_SCHEMA_VERSION) {
     const step = MIGRATIONS[version];
-    if (!step) throw new Error(`Migration manquante depuis la v${version}.`);
+    if (!step) throw new Error(t("Migration manquante depuis la v{version}.", { version }));
     data = step(data);
     version += 1;
   }

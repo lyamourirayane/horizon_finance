@@ -22,6 +22,8 @@ import {
 } from "@/lib/simulators/investment-params";
 import { cn } from "@/lib/utils";
 import { InvestmentInputs } from "./investment-inputs";
+import { t, tn } from "@/lib/i18n";
+import { tRich } from "@/lib/i18n/rich";
 
 const mad = (n: number) => formatMAD(n, { decimals: 0 });
 const SLOT_STYLES: Pick<ComparisonSeries, "color" | "dash">[] = [
@@ -47,10 +49,10 @@ export function InvestmentSimulator() {
 
   const compareSeries: ComparisonSeries[] = React.useMemo(
     () => [
-      { id: "current", label: `Votre scénario (${formatPercent(debounced.ratePct / 100, { decimals: 2, minDecimals: 0 })})`, color: "var(--brand)", emphasis: true },
+      { id: "current", label: t("Votre scénario ({rate})", { rate: formatPercent(debounced.ratePct / 100, { decimals: 2, minDecimals: 0 }) }), color: "var(--brand)", emphasis: true },
       ...debounced.compareIds.map((id, i) => {
         const ref = INVESTMENT_REFERENCES.find((r) => r.id === id)!;
-        return { id, label: `${ref.label} (${formatPercent(ref.taux / 100, { decimals: 2, minDecimals: 0 })})`, ...SLOT_STYLES[i] };
+        return { id, label: `${t(ref.label)} (${formatPercent(ref.taux / 100, { decimals: 2, minDecimals: 0 })})`, ...SLOT_STYLES[i] };
       }),
     ],
     [debounced.compareIds, debounced.ratePct],
@@ -81,9 +83,9 @@ export function InvestmentSimulator() {
   const showReal = debounced.adjustInflation && debounced.inflationPct !== 0;
 
   function exportCSV() {
-    const header = ["Année", "Versé dans l'année", "Versé cumulé", "Intérêts de l'année", "Intérêts cumulés", "Capital nominal", "Capital réel"];
+    const header = ["Année", "Versé dans l'année", "Versé cumulé", "Intérêts de l'année", "Intérêts cumulés", "Capital nominal", "Capital réel"].map((h) => t(h));
     const rows = result.rows.map((r) => [String(r.year), r.contributedInYear, r.contributedCumulative, r.interestInYear, r.interestCumulative, r.nominal, r.real]);
-    downloadFile(`horizon-simulation-${debounced.years}ans.csv`, CSV_BOM + toCSV([header, ...rows]), "text/csv");
+    downloadFile(`horizon-simulation-${debounced.years}${t("ans")}.csv`, CSV_BOM + toCSV([header, ...rows]), "text/csv");
   }
 
   return (
@@ -100,27 +102,27 @@ export function InvestmentSimulator() {
             }}
           >
             {copied ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}
-            {copied ? "Lien copié" : "Copier le lien"}
+            {copied ? t("Lien copié") : t("Copier le lien")}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setForm({ ...DEFAULT_INVESTMENT_FORM })}>
-            <RotateCcw aria-hidden="true" /> Réinitialiser
+            <RotateCcw aria-hidden="true" /> {t("Réinitialiser")}
           </Button>
         </div>
       </div>
 
       <div className="min-w-0 space-y-6" aria-live="polite" aria-busy={form !== debounced}>
         <div className="grid grid-cols-2 gap-4">
-          <Kpi label="Capital final nominal" value={mad(result.finalNominal)} hint={`dans ${debounced.years} an${debounced.years > 1 ? "s" : ""}`} />
+          <Kpi label={t("Capital final nominal")} value={mad(result.finalNominal)} hint={tn(debounced.years, "dans {n} an", "dans {n} ans")} />
           <Kpi
-            label="Capital final réel"
+            label={t("Capital final réel")}
             value={showReal ? mad(result.finalReal) : "—"}
             hint={showReal ? "en pouvoir d'achat d'aujourd'hui" : "inflation non prise en compte"}
           />
-          <Kpi label="Total versé" value={mad(result.totalContributed)} hint={debounced.initialCapital > 0 ? `dont ${mad(debounced.initialCapital)} de capital initial` : undefined} />
+          <Kpi label={t("Total versé")} value={mad(result.totalContributed)} hint={debounced.initialCapital > 0 ? t("dont {amount} de capital initial", { amount: mad(debounced.initialCapital) }) : undefined} />
           <Kpi
-            label="Intérêts générés"
+            label={t("Intérêts générés")}
             value={mad(result.totalInterest)}
-            hint={`${formatPercent(result.interestShare, { decimals: 0 })} du capital final`}
+            hint={t("{pct} du capital final", { pct: formatPercent(result.interestShare, { decimals: 0 }) })}
             hintTone={result.totalInterest > 0 ? "positive" : result.totalInterest < 0 ? "negative" : "neutral"}
           />
         </div>
@@ -130,8 +132,8 @@ export function InvestmentSimulator() {
         <GrowthChart data={series} showReal={showReal} />
 
         <ChartCard
-          title="Comparateur de références"
-          description="Mêmes versements, rendements différents (capital nominal)."
+          title={t("Comparateur de références")}
+          description={t("Mêmes versements, rendements différents (capital nominal).")}
           actions={<CompareSelector selected={form.compareIds} onChange={(ids) => update("compareIds", ids)} />}
         >
           <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -157,15 +159,17 @@ function InflationCard({ result, years, inflationPct }: { result: CompoundResult
     <Card>
       <CardContent className="grid gap-4 p-6 sm:grid-cols-[1fr_auto] sm:items-center">
         <p className="text-base leading-relaxed">
-          Dans <strong className="font-semibold">{years} an{years > 1 ? "s" : ""}</strong>, vos{" "}
-          <strong className="font-semibold tabular">{mad(result.finalNominal)}</strong> auront le pouvoir d&apos;achat de{" "}
-          <strong className="font-semibold tabular">{mad(result.finalReal)}</strong> d&apos;aujourd&apos;hui
-          <span className="text-muted-foreground"> (inflation de {formatPercent(inflationPct / 100, { decimals: 2, minDecimals: 0 })}/an).</span>
+          {tRich("Dans {years}, vos {nominal} auront le pouvoir d'achat de {real} d'aujourd'hui", {
+            years: <strong className="font-semibold">{tn(years, "{n} an", "{n} ans")}</strong>,
+            nominal: <strong className="font-semibold tabular">{mad(result.finalNominal)}</strong>,
+            real: <strong className="font-semibold tabular">{mad(result.finalReal)}</strong>,
+          })}
+          <span className="text-muted-foreground"> {t("(inflation de {rate}/an).", { rate: formatPercent(inflationPct / 100, { decimals: 2, minDecimals: 0 }) })}</span>
         </p>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:text-right">
-          <dt className="text-muted-foreground">Taux réel (Fisher)</dt>
+          <dt className="text-muted-foreground">{t("Taux réel (Fisher)")}</dt>
           <dd className={cn("font-medium tabular", result.realRate < 0 && "text-negative")}>{formatPercent(result.realRate)}</dd>
-          <dt className="text-muted-foreground">Perte de pouvoir d&apos;achat</dt>
+          <dt className="text-muted-foreground">{t("Perte de pouvoir d'achat")}</dt>
           <dd className="font-medium tabular text-negative">{result.inflationLoss > 0 ? `−${mad(result.inflationLoss)}` : mad(-result.inflationLoss)}</dd>
         </dl>
       </CardContent>
@@ -175,7 +179,7 @@ function InflationCard({ result, years, inflationPct }: { result: CompoundResult
 
 function CompareSelector({ selected, onChange }: { selected: string[]; onChange: (ids: string[]) => void }) {
   return (
-    <div role="group" aria-label={`Références comparées (${MAX_COMPARE} maximum)`} className="flex flex-wrap gap-1 sm:max-w-80 sm:justify-end">
+    <div role="group" aria-label={t("Références comparées ({n} maximum)", { n: MAX_COMPARE })} className="flex flex-wrap gap-1 sm:max-w-80 sm:justify-end">
       {INVESTMENT_REFERENCES.map((r) => {
         const on = selected.includes(r.id);
         const full = !on && selected.length >= MAX_COMPARE;
@@ -185,14 +189,14 @@ function CompareSelector({ selected, onChange }: { selected: string[]; onChange:
             type="button"
             aria-pressed={on}
             disabled={full}
-            title={full ? `${MAX_COMPARE} références maximum` : undefined}
+            title={full ? t("{n} références maximum", { n: MAX_COMPARE }) : undefined}
             onClick={() => onChange(on ? selected.filter((id) => id !== r.id) : [...selected, r.id])}
             className={cn(
               "rounded-md border px-2 py-1 text-xs transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40",
               on && "border-brand bg-brand-soft font-medium",
             )}
           >
-            {r.label}
+            {t(r.label)}
           </button>
         );
       })}
@@ -206,24 +210,24 @@ function YearTable({ result, showReal, onExport }: { result: CompoundResult; sho
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:px-6">
         <Collapsible.Trigger className="group flex items-center gap-2 rounded-md text-base font-medium whitespace-nowrap">
           <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
-          Tableau annuel
-          <span className="hidden font-normal text-muted-foreground sm:inline">({result.rows.length} ans)</span>
+          {t("Tableau annuel")}
+          <span className="hidden font-normal text-muted-foreground sm:inline">({tn(result.rows.length, "{n} an", "{n} ans")})</span>
         </Collapsible.Trigger>
         <Button variant="outline" size="sm" onClick={onExport}>
-          <Download aria-hidden="true" /> Exporter CSV
+          <Download aria-hidden="true" /> {t("Exporter CSV")}
         </Button>
       </div>
       <Collapsible.Content className="border-t px-2 pb-2 sm:px-4">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead>Année</TableHead>
-              <TableHead className="text-right">Versé dans l&apos;année</TableHead>
-              <TableHead className="text-right">Versé cumulé</TableHead>
-              <TableHead className="text-right">Intérêts de l&apos;année</TableHead>
-              <TableHead className="text-right">Intérêts cumulés</TableHead>
-              <TableHead className="text-right">Capital nominal</TableHead>
-              {showReal ? <TableHead className="text-right">Capital réel</TableHead> : null}
+              <TableHead>{t("Année")}</TableHead>
+              <TableHead className="text-right">{t("Versé dans l'année")}</TableHead>
+              <TableHead className="text-right">{t("Versé cumulé")}</TableHead>
+              <TableHead className="text-right">{t("Intérêts de l'année")}</TableHead>
+              <TableHead className="text-right">{t("Intérêts cumulés")}</TableHead>
+              <TableHead className="text-right">{t("Capital nominal")}</TableHead>
+              {showReal ? <TableHead className="text-right">{t("Capital réel")}</TableHead> : null}
             </TableRow>
           </TableHeader>
           <TableBody>

@@ -4,8 +4,8 @@ import { PageHeader } from "@/components/layout/page-header";
 import { InvestmentSimulator } from "@/components/simulators/investment/investment-simulator";
 
 export const metadata: Metadata = {
-  title: "Simulateur d'investissement",
-  description: "Intérêts composés, versements réguliers et pouvoir d'achat face à l'inflation.",
+  title: "Investment simulator",
+  description: "Compound interest, regular contributions and purchasing power against inflation.",
 };
 
 export default function InvestmentSimulatorPage() {
@@ -22,7 +22,7 @@ export default function InvestmentSimulatorPage() {
 
 function SimulatorSkeleton() {
   return (
-    <div aria-busy="true" aria-label="Chargement" className="grid gap-6 lg:grid-cols-[380px_1fr]">
+    <div aria-busy="true" aria-label="Loading" className="grid gap-6 lg:grid-cols-[380px_1fr]">
       <div className="h-[560px] animate-pulse rounded-lg bg-muted" />
       <div className="space-y-6">
         <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">

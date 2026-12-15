@@ -87,6 +87,6 @@ describe("migrations", () => {
     delete MIGRATIONS[0];
   });
   it("refuse des données d'une version future", () => {
-    expect(() => migrate({ schemaVersion: CURRENT_SCHEMA_VERSION + 1, data: {} })).toThrow(/plus récente/);
+    expect(() => migrate({ schemaVersion: CURRENT_SCHEMA_VERSION + 1, data: {} })).toThrow(/newer version/);
   });
 });

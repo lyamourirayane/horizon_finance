@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 /** Props d'axes communes : pas de ligne d'axe, ticks discrets, couleur lisible dans les 2 thèmes. */
 export const AXIS_PROPS = {
@@ -52,7 +53,7 @@ export function ChartTooltip({ title, rows, footer }: { title: string; rows: Too
   if (rows.length === 0) return null;
   return (
     <div className="min-w-40 rounded-xl border bg-popover px-4 py-2 text-sm text-popover-foreground shadow-float">
-      <p className="mb-2 font-medium">{title}</p>
+      <p className="mb-2 font-medium">{t(title)}</p>
       <ul className="space-y-1">
         {rows.map((r) => (
           <li key={r.label} className="flex items-center justify-between gap-4">
@@ -63,13 +64,13 @@ export function ChartTooltip({ title, rows, footer }: { title: string; rows: Too
                   style={r.dashed ? { borderTop: `2px dashed ${r.color}` } : { backgroundColor: r.color, height: 8, width: 8 }}
                 />
               ) : null}
-              {r.label}
+              {t(r.label)}
             </span>
             <span className="font-medium tabular">{r.value}</span>
           </li>
         ))}
       </ul>
-      {footer ? <p className="mt-2 border-t pt-2 text-muted-foreground">{footer}</p> : null}
+      {footer ? <p className="mt-2 border-t pt-2 text-muted-foreground">{t(footer)}</p> : null}
     </div>
   );
 }
@@ -111,7 +112,7 @@ export function ChartLegend({
               className="inline-block w-3"
               style={it.dashed ? { borderTop: `2px dashed ${it.color}` } : { backgroundColor: it.color, height: 8, borderRadius: 2 }}
             />
-            {it.label}
+            {t(it.label)}
           </button>
         );
       })}

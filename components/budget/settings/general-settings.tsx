@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { formatNumber, parseAmount } from "@/lib/format";
 import { settingsSchema, type Settings } from "@/lib/schemas/budget";
 import { useBudgetStore } from "@/lib/stores/budget-store";
+import { t } from "@/lib/i18n";
 
 type Errors = Partial<Record<"monthlyBudget" | "monthlyIncome" | "savingsGoalPct", string>>;
 
@@ -49,23 +50,23 @@ export function GeneralSettings() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Budget et revenus</CardTitle>
-        <CardDescription>Le revenu sert au taux d&apos;épargne quand aucun revenu n&apos;est saisi pour le mois.</CardDescription>
+        <CardTitle>{t("Budget et revenus")}</CardTitle>
+        <CardDescription>{t("Le revenu sert au taux d'épargne quand aucun revenu n'est saisi pour le mois.")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} noValidate className="grid max-w-2xl gap-4 sm:grid-cols-3">
-          <Field id="set-budget" label="Budget mensuel (MAD)" error={errors.monthlyBudget}>
+          <Field id="set-budget" label={t("Budget mensuel (MAD)")} error={errors.monthlyBudget}>
             <Input id="set-budget" inputMode="decimal" value={budget} onChange={(e) => { setBudget(e.target.value); setSaved(false); }} aria-invalid={Boolean(errors.monthlyBudget)} />
           </Field>
-          <Field id="set-income" label="Revenu mensuel net (MAD)" error={errors.monthlyIncome}>
+          <Field id="set-income" label={t("Revenu mensuel net (MAD)")} error={errors.monthlyIncome}>
             <Input id="set-income" inputMode="decimal" value={income} onChange={(e) => { setIncome(e.target.value); setSaved(false); }} aria-invalid={Boolean(errors.monthlyIncome)} />
           </Field>
-          <Field id="set-goal" label="Objectif d'épargne (%)" error={errors.savingsGoalPct} hint="Facultatif">
+          <Field id="set-goal" label={t("Objectif d'épargne (%)")} error={errors.savingsGoalPct} hint={t("Facultatif")}>
             <Input id="set-goal" inputMode="decimal" value={goal} onChange={(e) => { setGoal(e.target.value); setSaved(false); }} aria-invalid={Boolean(errors.savingsGoalPct)} />
           </Field>
           <div className="flex items-center gap-4 sm:col-span-3">
-            <Button type="submit">Enregistrer</Button>
-            <span aria-live="polite" className="text-sm text-positive">{saved ? "Enregistré." : ""}</span>
+            <Button type="submit">{t("Enregistrer")}</Button>
+            <span aria-live="polite" className="text-sm text-positive">{saved ? t("Enregistré.") : ""}</span>
           </div>
         </form>
       </CardContent>

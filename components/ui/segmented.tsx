@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ToggleGroup } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 /** Contrôle segmenté (choix unique), basé sur Toggle Group Radix : navigation clavier par flèches. */
 export function Segmented<T extends string>({
@@ -38,7 +39,7 @@ export function Segmented<T extends string>({
             size === "sm" ? "h-6 text-sm" : "h-8",
           )}
         >
-          {o.label}
+          {typeof o.label === "string" ? t(o.label) : o.label}
         </ToggleGroup.Item>
       ))}
     </ToggleGroup.Root>
