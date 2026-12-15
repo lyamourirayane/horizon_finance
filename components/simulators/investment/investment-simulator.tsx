@@ -90,7 +90,7 @@ export function InvestmentSimulator() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
       <div className="lg:sticky lg:top-20">
         <InvestmentInputs form={form} update={update} onPatch={patch} />
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -109,7 +109,7 @@ export function InvestmentSimulator() {
       </div>
 
       <div className="min-w-0 space-y-6" aria-live="polite" aria-busy={form !== debounced}>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <Kpi label="Capital final nominal" value={mad(result.finalNominal)} hint={`dans ${debounced.years} an${debounced.years > 1 ? "s" : ""}`} />
           <Kpi
             label="Capital final réel"
@@ -136,7 +136,7 @@ export function InvestmentSimulator() {
         >
           <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1">
             {compareSeries.map((s) => (
-              <span key={s.id} className="inline-flex items-center gap-1.5 text-xs">
+              <span key={s.id} className="inline-flex items-center gap-2 text-sm">
                 <span aria-hidden="true" className="inline-block w-4" style={s.dash ? { borderTop: `2px dashed ${s.color}` } : { borderTop: `2.5px solid ${s.color}` }} />
                 {s.label}
                 <span className="font-medium tabular">{mad(comparison[comparison.length - 1][s.id])}</span>
@@ -155,14 +155,14 @@ export function InvestmentSimulator() {
 function InflationCard({ result, years, inflationPct }: { result: CompoundResult; years: number; inflationPct: number }) {
   return (
     <Card>
-      <CardContent className="grid gap-4 p-5 sm:grid-cols-[1fr_auto] sm:items-center">
-        <p className="text-sm leading-relaxed">
+      <CardContent className="grid gap-4 p-6 sm:grid-cols-[1fr_auto] sm:items-center">
+        <p className="text-base leading-relaxed">
           Dans <strong className="font-semibold">{years} an{years > 1 ? "s" : ""}</strong>, vos{" "}
           <strong className="font-semibold tabular">{mad(result.finalNominal)}</strong> auront le pouvoir d&apos;achat de{" "}
           <strong className="font-semibold tabular">{mad(result.finalReal)}</strong> d&apos;aujourd&apos;hui
           <span className="text-muted-foreground"> (inflation de {formatPercent(inflationPct / 100, { decimals: 2, minDecimals: 0 })}/an).</span>
         </p>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs sm:text-right">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:text-right">
           <dt className="text-muted-foreground">Taux réel (Fisher)</dt>
           <dd className={cn("font-medium tabular", result.realRate < 0 && "text-negative")}>{formatPercent(result.realRate)}</dd>
           <dt className="text-muted-foreground">Perte de pouvoir d&apos;achat</dt>
@@ -188,7 +188,7 @@ function CompareSelector({ selected, onChange }: { selected: string[]; onChange:
             title={full ? `${MAX_COMPARE} références maximum` : undefined}
             onClick={() => onChange(on ? selected.filter((id) => id !== r.id) : [...selected, r.id])}
             className={cn(
-              "rounded-md border px-2 py-0.5 text-[11px] transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40",
+              "rounded-md border px-2 py-1 text-xs transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40",
               on && "border-brand bg-brand-soft font-medium",
             )}
           >
@@ -202,9 +202,9 @@ function CompareSelector({ selected, onChange }: { selected: string[]; onChange:
 
 function YearTable({ result, showReal, onExport }: { result: CompoundResult; showReal: boolean; onExport: () => void }) {
   return (
-    <Collapsible.Root className="rounded-lg border bg-card">
-      <div className="flex items-center justify-between gap-3 p-4 sm:px-5">
-        <Collapsible.Trigger className="group flex items-center gap-2 rounded-md text-sm font-medium whitespace-nowrap">
+    <Collapsible.Root className="rounded-xl border bg-card">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:px-6">
+        <Collapsible.Trigger className="group flex items-center gap-2 rounded-md text-base font-medium whitespace-nowrap">
           <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
           Tableau annuel
           <span className="hidden font-normal text-muted-foreground sm:inline">({result.rows.length} ans)</span>
@@ -213,7 +213,7 @@ function YearTable({ result, showReal, onExport }: { result: CompoundResult; sho
           <Download aria-hidden="true" /> Exporter CSV
         </Button>
       </div>
-      <Collapsible.Content className="border-t px-2 pb-2 sm:px-3">
+      <Collapsible.Content className="border-t px-2 pb-2 sm:px-4">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">

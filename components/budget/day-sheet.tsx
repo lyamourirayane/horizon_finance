@@ -76,7 +76,7 @@ export function DaySheet({
               </SheetDescription>
             </SheetHeader>
 
-            <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5">
+            <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
               <TransactionForm
                 key={editing?.id ?? `new-${date}`}
                 date={date}
@@ -94,7 +94,7 @@ export function DaySheet({
               />
 
               {undo ? (
-                <div role="status" className="flex items-center justify-between rounded-lg border bg-subtle px-3 py-2 text-sm">
+                <div role="status" className="flex items-center justify-between rounded-lg border bg-subtle px-4 py-2 text-base">
                   <span>Opération supprimée.</span>
                   <Button
                     size="sm"
@@ -111,19 +111,19 @@ export function DaySheet({
 
               {dayTx.length > 0 ? (
                 <section aria-label="Opérations du jour" className="space-y-2">
-                  <h3 className="text-xs font-medium text-muted-foreground">Opérations du jour</h3>
+                  <h3 className="text-sm font-medium text-muted-foreground">Opérations du jour</h3>
                   <ul className="divide-y rounded-lg border">
                     {dayTx.map((t) => {
                       const cat = catMap.get(t.categoryId);
                       return (
-                        <li key={t.id} className={cn("flex items-center gap-3 px-3 py-2.5", t.id === editing?.id && "bg-brand-soft")}>
+                        <li key={t.id} className={cn("flex items-center gap-4 px-4 py-2", t.id === editing?.id && "bg-brand-soft")}>
                           <CategoryBadge icon={cat?.icon ?? "ellipsis"} color={cat?.color ?? "#78716c"} />
                           <div className="min-w-0 flex-1">
-                            <p className="flex items-center gap-1.5 truncate text-sm">
+                            <p className="flex items-center gap-2 truncate text-base">
                               {cat?.name ?? "Catégorie supprimée"}
                               {t.recurringId ? <Repeat className="size-3 text-muted-foreground" aria-label="Récurrent" /> : null}
                             </p>
-                            <p className="truncate text-xs text-muted-foreground">
+                            <p className="truncate text-sm text-muted-foreground">
                               {[t.note, t.paymentMethod && PAYMENT_LABELS[t.paymentMethod]].filter(Boolean).join(" · ") || "—"}
                             </p>
                           </div>
@@ -174,7 +174,7 @@ export function AmountText({ transaction, className }: { transaction: Pick<Trans
   return (
     <span
       className={cn(
-        "shrink-0 text-sm font-medium tabular whitespace-nowrap",
+        "shrink-0 text-base font-medium tabular whitespace-nowrap",
         type === "income" && "text-positive",
         type === "investment" && "text-brand",
         className,

@@ -27,10 +27,10 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
 
   return (
     <Card>
-      <CardContent className="space-y-7 p-5">
+      <CardContent className="space-y-8 p-6">
         {/* Épargne */}
         <section className="space-y-4" aria-labelledby="sec-epargne">
-          <h2 id="sec-epargne" className="text-sm font-medium">Votre épargne</h2>
+          <h2 id="sec-epargne" className="text-base font-medium">Votre épargne</h2>
           <Field id="inv-capital" label="Capital initial" error={errors.initialCapital}>
             <NumberInput id="inv-capital" suffix="MAD" value={form.initialCapital} min={LIMITS.amount.min} max={LIMITS.amount.max} onValueChange={(v) => update("initialCapital", v)} onErrorChange={err("initialCapital")} />
           </Field>
@@ -49,8 +49,8 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
               />
             </div>
           </Field>
-          <div className="space-y-1.5">
-            <p id="inv-timing-label" className="text-xs font-medium text-muted-foreground">Moment du versement</p>
+          <div className="space-y-2">
+            <p id="inv-timing-label" className="text-sm font-medium text-muted-foreground">Moment du versement</p>
             <Segmented
               label="Moment du versement"
               value={form.timing}
@@ -63,7 +63,7 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
             />
           </div>
           <Field id="inv-years" label="Durée" error={errors.years}>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <Slider
                 aria-label="Durée en années"
                 min={LIMITS.years.min}
@@ -79,7 +79,7 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
 
         {/* Rendement */}
         <section className="space-y-4" aria-labelledby="sec-rendement">
-          <h2 id="sec-rendement" className="text-sm font-medium">Rendement</h2>
+          <h2 id="sec-rendement" className="text-base font-medium">Rendement</h2>
           <Field id="inv-rate" label="Taux d'intérêt annuel moyen" error={errors.ratePct}>
             <NumberInput
               id="inv-rate"
@@ -93,8 +93,8 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
             />
           </Field>
           <div className="space-y-2">
-            <p className="text-xs font-medium text-muted-foreground" id="inv-refs-label">Références</p>
-            <div role="group" aria-labelledby="inv-refs-label" className="flex flex-wrap gap-1.5">
+            <p className="text-sm font-medium text-muted-foreground" id="inv-refs-label">Références</p>
+            <div role="group" aria-labelledby="inv-refs-label" className="flex flex-wrap gap-2">
               {INVESTMENT_REFERENCES.map((r) => (
                 <Tooltip key={r.id}>
                   <TooltipTrigger asChild>
@@ -103,7 +103,7 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
                       aria-pressed={form.referenceId === r.id}
                       onClick={() => onPatch({ ratePct: r.taux, referenceId: r.id })}
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs transition-colors hover:bg-accent",
+                        "inline-flex items-center gap-2 rounded-md border px-2 py-1 text-sm transition-colors hover:bg-accent",
                         form.referenceId === r.id && "border-brand bg-brand-soft font-medium text-foreground",
                       )}
                     >
@@ -125,14 +125,14 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
                   rateRef.current?.focus();
                 }}
                 className={cn(
-                  "rounded-md border px-2.5 py-1 text-xs transition-colors hover:bg-accent",
+                  "rounded-md border px-2 py-1 text-sm transition-colors hover:bg-accent",
                   form.referenceId === CUSTOM_REFERENCE_ID && "border-brand bg-brand-soft font-medium text-foreground",
                 )}
               >
                 Personnalisé
               </button>
             </div>
-            <p className="flex items-start gap-1.5 text-[11px] text-muted-foreground">
+            <p className="flex items-start gap-2 text-xs text-muted-foreground">
               <Info className="mt-px size-3 shrink-0" aria-hidden="true" />
               Rendements passés indicatifs, non garantis. Taux nominaux, avant impôts et frais.
             </p>
@@ -141,8 +141,8 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
 
         {/* Inflation */}
         <section className="space-y-4" aria-labelledby="sec-inflation">
-          <div className="flex items-center justify-between gap-3">
-            <h2 id="sec-inflation" className="text-sm font-medium">
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="sec-inflation" className="text-base font-medium">
               <label htmlFor="inv-adjust">Ajuster à l&apos;inflation</label>
             </h2>
             <Switch id="inv-adjust" checked={form.adjustInflation} onCheckedChange={(v) => update("adjustInflation", v)} />
@@ -157,13 +157,13 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
               <NumberInput id="inv-inflation" suffix="%" value={form.inflationPct} min={LIMITS.inflation.min} max={LIMITS.inflation.max} onValueChange={(v) => update("inflationPct", v)} onErrorChange={err("inflationPct")} />
             </Field>
           ) : (
-            <p className="text-xs text-muted-foreground">Les montants sont affichés en MAD courants, sans correction du pouvoir d&apos;achat.</p>
+            <p className="text-sm text-muted-foreground">Les montants sont affichés en MAD courants, sans correction du pouvoir d&apos;achat.</p>
           )}
         </section>
 
         {/* Avancé */}
         <Collapsible.Root className="border-t pt-4">
-          <Collapsible.Trigger className="group flex w-full items-center justify-between rounded-md text-sm font-medium">
+          <Collapsible.Trigger className="group flex w-full items-center justify-between rounded-md text-base font-medium">
             Options avancées
             <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
           </Collapsible.Trigger>
@@ -171,8 +171,8 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
             <Field id="inv-growth" label="Augmentation annuelle des versements" error={errors.contributionGrowthPct} hint="Ex. 3 % : vos versements suivent vos hausses de salaire.">
               <NumberInput id="inv-growth" suffix="%/an" value={form.contributionGrowthPct} min={LIMITS.growth.min} max={LIMITS.growth.max} onValueChange={(v) => update("contributionGrowthPct", v)} onErrorChange={err("contributionGrowthPct")} />
             </Field>
-            <div className="space-y-1.5">
-              <p className="text-xs font-medium text-muted-foreground">Capitalisation des intérêts</p>
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-muted-foreground">Capitalisation des intérêts</p>
               <Segmented
                 label="Capitalisation des intérêts"
                 value={form.compounding}
@@ -185,8 +185,8 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
               />
             </div>
             {form.compounding === "monthly" ? (
-              <div className="space-y-1.5">
-                <p className="text-xs font-medium text-muted-foreground">Taux mensuel</p>
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-muted-foreground">Taux mensuel</p>
                 <Segmented
                   label="Convention du taux mensuel"
                   value={form.rateConvention}
@@ -197,7 +197,7 @@ export function InvestmentInputs({ form, update, onPatch }: { form: InvestmentFo
                     { value: "proportional", label: "Proportionnel" },
                   ]}
                 />
-                <p className="text-[11px] text-muted-foreground tabular">
+                <p className="text-xs text-muted-foreground tabular">
                   {form.rateConvention === "actuarial"
                     ? `(1 + r)^(1/12) − 1 = ${formatPercent(Math.pow(1 + form.ratePct / 100, 1 / 12) - 1, { decimals: 3 })} par mois : l'année rapporte exactement ${formatPercent(form.ratePct / 100)}.`
                     : `r / 12 = ${formatPercent(form.ratePct / 1200, { decimals: 3 })} par mois, soit ${formatPercent(Math.pow(1 + form.ratePct / 1200, 12) - 1)} effectifs par an : surestime le résultat.`}

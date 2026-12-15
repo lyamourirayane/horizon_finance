@@ -63,7 +63,7 @@ export function CategoryDonut({ totals, categories }: { totals: CategoryTotal[];
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-[11px] text-muted-foreground">{hidden.size ? "Sélection" : "Total"}</span>
+              <span className="text-xs text-muted-foreground">{hidden.size ? "Sélection" : "Total"}</span>
               <span className="text-base font-semibold tabular">{formatCompactMAD(shownTotal)}</span>
             </div>
           </div>
@@ -79,19 +79,19 @@ export function CategoryDonut({ totals, categories }: { totals: CategoryTotal[];
                     type="button"
                     aria-pressed={!off}
                     onClick={() => toggle(t.categoryId)}
-                    className={cn("w-full rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent", off && "opacity-50")}
+                    className={cn("w-full rounded-md px-2 py-2 text-left transition-colors hover:bg-accent", off && "opacity-50")}
                   >
-                    <span className="flex items-center gap-2 text-sm">
+                    <span className="flex items-center gap-2 text-base">
                       <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: cat?.color ?? "var(--chart-neutral)" }} aria-hidden="true" />
                       <CategoryIcon icon={cat?.icon ?? "ellipsis"} className="size-3.5 text-muted-foreground" />
                       <span className={cn("flex-1 truncate", off && "line-through")}>{cat?.name ?? "Catégorie supprimée"}</span>
-                      <span className="hidden w-12 text-right text-xs text-muted-foreground tabular sm:inline">{formatPercent(grand > 0 ? t.total / grand : 0, { decimals: 0 })}</span>
+                      <span className="hidden w-12 text-right text-sm text-muted-foreground tabular sm:inline">{formatPercent(grand > 0 ? t.total / grand : 0, { decimals: 0 })}</span>
                       <span className="w-24 shrink-0 text-right font-medium tabular sm:w-28">{formatMAD(t.total, { decimals: 0 })}</span>
                     </span>
                     {budget ? (
                       <span className="mt-1 flex items-center gap-2 pl-[1.625rem]">
                         <BudgetProgress ratio={t.total / budget} label={`${cat?.name} : ${formatPercent(t.total / budget, { decimals: 0 })} du budget`} className="flex-1" />
-                        <span className={cn("w-24 shrink-0 text-right text-[11px] tabular sm:w-28", t.total > budget ? "text-negative" : "text-muted-foreground")}>
+                        <span className={cn("w-24 shrink-0 text-right text-xs tabular sm:w-28", t.total > budget ? "text-negative" : "text-muted-foreground")}>
                           / {formatMAD(budget, { decimals: 0 })}
                         </span>
                       </span>

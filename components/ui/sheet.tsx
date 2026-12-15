@@ -16,13 +16,13 @@ function SheetContent({ className, children, ...props }: React.ComponentProps<ty
       <SheetPrimitive.Content
         className={cn(
           "fixed inset-y-0 right-0 z-50 flex h-full w-full flex-col border-l bg-background sm:max-w-md",
-          "data-[state=open]:animate-[sheet-in_200ms_ease-out]",
+          "shadow-float data-[state=open]:animate-[sheet-in_400ms_cubic-bezier(0.19,1,0.22,1)]",
           className,
         )}
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
           <X className="size-4" aria-hidden="true" />
           <span className="sr-only">Fermer</span>
         </SheetPrimitive.Close>
@@ -32,15 +32,15 @@ function SheetContent({ className, children, ...props }: React.ComponentProps<ty
 }
 
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex flex-col gap-1 border-b px-5 py-4 pr-12", className)} {...props} />;
+  return <div className={cn("flex flex-col gap-1 border-b px-6 py-4 pr-12", className)} {...props} />;
 }
 
 function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
-  return <SheetPrimitive.Title className={cn("text-base font-semibold", className)} {...props} />;
+  return <SheetPrimitive.Title className={cn("text-xl font-semibold tracking-tight", className)} {...props} />;
 }
 
 function SheetDescription({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Description>) {
-  return <SheetPrimitive.Description className={cn("text-sm text-muted-foreground tabular", className)} {...props} />;
+  return <SheetPrimitive.Description className={cn("text-base text-muted-foreground tabular", className)} {...props} />;
 }
 
 export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetDescription };

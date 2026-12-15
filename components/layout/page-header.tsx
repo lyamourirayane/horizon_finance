@@ -1,23 +1,26 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** En-tête de page standard : titre, description, actions à droite. */
+/** En-tête de page : libellé mono, grand titre Display, description en texte courant 18 px. */
 export function PageHeader({
   title,
   description,
+  eyebrow,
   actions,
   className,
 }: {
   title: string;
   description?: string;
+  eyebrow?: string;
   actions?: React.ReactNode;
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
+    <div className={cn("flex flex-col gap-4 pb-2 sm:flex-row sm:items-end sm:justify-between", className)}>
+      <div className="space-y-2">
+        {eyebrow ? <p className="eyebrow text-muted-foreground">{eyebrow}</p> : null}
+        <h1 className="font-display text-3xl sm:text-4xl">{title}</h1>
+        {description ? <p className="max-w-2xl text-lg text-muted-foreground">{description}</p> : null}
       </div>
       {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
     </div>

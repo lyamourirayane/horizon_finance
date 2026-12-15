@@ -63,7 +63,7 @@ export function DataManager() {
       <Card>
         <CardHeader>
           <CardTitle>Sauvegarde et export</CardTitle>
-          <CardDescription className="text-xs">Vos données restent sur cet appareil (navigateur). Exportez-les régulièrement.</CardDescription>
+          <CardDescription className="text-sm">Vos données restent sur cet appareil (navigateur). Exportez-les régulièrement.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
           <Button variant="outline" className="justify-start" onClick={exportJSON}>
@@ -76,7 +76,7 @@ export function DataManager() {
             <Upload aria-hidden="true" /> Importer une sauvegarde…
           </Button>
           <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={onFile} />
-          <p aria-live="polite" className={message?.tone === "error" ? "text-xs text-negative" : "text-xs text-positive"}>
+          <p aria-live="polite" className={message?.tone === "error" ? "text-sm text-negative" : "text-sm text-positive"}>
             {message?.text}
           </p>
         </CardContent>
@@ -85,7 +85,7 @@ export function DataManager() {
       <Card>
         <CardHeader>
           <CardTitle>Démo et réinitialisation</CardTitle>
-          <CardDescription className="text-xs">Ces actions remplacent toutes vos données actuelles.</CardDescription>
+          <CardDescription className="text-sm">Ces actions remplacent toutes vos données actuelles.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
           <Button variant="outline" className="justify-start" onClick={() => setPending({ kind: "demo" })}>

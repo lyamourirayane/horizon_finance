@@ -71,7 +71,7 @@ export function LoanSimulator() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
       <div className="lg:sticky lg:top-20">
         <LoanInputs form={form} update={update} onTypeChange={changeType} />
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <Button variant="ghost" size="sm" onClick={() => setForm(formFromPreset(form.loanType))}>
             <RotateCcw aria-hidden="true" /> Réinitialiser
           </Button>
@@ -80,12 +80,12 @@ export function LoanSimulator() {
 
       <div className="min-w-0 space-y-6" aria-live="polite" aria-busy={form !== debounced}>
         {issue ? (
-          <p role="alert" className="flex items-start gap-2 rounded-lg border border-negative/40 bg-negative/5 px-4 py-3 text-sm text-negative">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {issue}
+          <p role="alert" className="flex items-start gap-2 rounded-lg border border-negative/40 bg-negative/5 px-4 py-4 text-base text-negative">
+            <AlertTriangle className="mt-1 size-4 shrink-0" aria-hidden="true" /> {issue}
           </p>
         ) : null}
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <Kpi label="Mensualité hors assurance" value={mad(summary.installment)} hint={debounced.vatEnabled ? "hors assurance et TVA" : "hors assurance"} />
           <Kpi
             label="Mensualité totale"
@@ -100,7 +100,7 @@ export function LoanSimulator() {
           />
         </div>
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Durée {durationLabel(debounced.months)}{deferral ? ` dont ${deferral} mois de différé ${debounced.deferralType === "partial" ? "partiel" : "total"}` : ""} · Total remboursé{" "}
           <span className="font-medium text-foreground tabular">{mad0(summary.totalPaid)}</span>
           {debounced.downPayment > 0 ? (
@@ -129,13 +129,13 @@ function DebtRatioCard({ ratio, charge, income }: { ratio: number; charge: numbe
   const over = ratio > DEBT_RATIO_LIMIT;
   return (
     <Card className={cn(over && "border-negative/50")}>
-      <CardContent className="space-y-3 p-5">
+      <CardContent className="space-y-4 p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-sm">
+          <p className="text-base">
             Taux d&apos;endettement{" "}
             <span className={cn("text-lg font-semibold tabular", over ? "text-negative" : "text-foreground")}>{formatPercent(ratio, { decimals: 1 })}</span>
           </p>
-          <p className="text-xs text-muted-foreground tabular">
+          <p className="text-sm text-muted-foreground tabular">
             {mad0(charge)} / {mad0(income)} par mois
           </p>
         </div>
@@ -144,12 +144,12 @@ function DebtRatioCard({ ratio, charge, income }: { ratio: number; charge: numbe
           <div className="absolute inset-y-0 w-px bg-foreground/60" style={{ left: `${DEBT_RATIO_LIMIT * 100}%` }} aria-hidden="true" />
         </div>
         {over ? (
-          <p role="alert" className="flex items-start gap-2 text-sm text-negative">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <p role="alert" className="flex items-start gap-2 text-base text-negative">
+            <AlertTriangle className="mt-1 size-4 shrink-0" aria-hidden="true" />
             Au-delà de 40 %, la plupart des banques refusent le dossier. Allongez la durée, augmentez l&apos;apport ou réduisez le montant.
           </p>
         ) : (
-          <p className="text-xs text-muted-foreground">Sous le seuil usuel de 40 % (charges de crédit / revenu net). Pensez à ajouter vos autres crédits en cours.</p>
+          <p className="text-sm text-muted-foreground">Sous le seuil usuel de 40 % (charges de crédit / revenu net). Pensez à ajouter vos autres crédits en cours.</p>
         )}
       </CardContent>
     </Card>
@@ -169,19 +169,19 @@ function EarlyRepaymentCard({
   const [errors, setErrors] = React.useState<{ amount?: string | null; month?: string | null }>({});
   return (
     <Card className="min-w-0">
-      <CardHeader className="flex-row items-start justify-between gap-3">
+      <CardHeader className="flex-row items-start justify-between gap-4">
         <div className="space-y-1">
           <CardTitle>
             <label htmlFor="early-on">Remboursement anticipé</label>
           </CardTitle>
-          <CardDescription className="text-xs">Combien vous économisez en remboursant une partie plus tôt.</CardDescription>
+          <CardDescription className="text-sm">Combien vous économisez en remboursant une partie plus tôt.</CardDescription>
         </div>
         <Switch id="early-on" checked={form.earlyEnabled} onCheckedChange={(v) => update("earlyEnabled", v)} />
       </CardHeader>
       <CardContent className="space-y-4">
         {form.earlyEnabled ? (
           <>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field id="early-amount" label="Montant remboursé" error={errors.amount}>
                 <NumberInput id="early-amount" suffix="MAD" decimals={0} value={form.earlyAmount} min={1} max={LOAN_LIMITS.amount.max} onValueChange={(v) => update("earlyAmount", v)} onErrorChange={(e) => setErrors((p) => ({ ...p, amount: e }))} />
               </Field>
@@ -200,35 +200,35 @@ function EarlyRepaymentCard({
               ]}
             />
             {impact && applied ? (
-              <dl className="grid grid-cols-2 gap-3 border-t pt-4 sm:grid-cols-[1fr_1fr_2fr]">
+              <dl className="grid grid-cols-2 gap-4 border-t pt-4 sm:grid-cols-[1fr_1fr_2fr]">
                 <div>
-                  <dt className="text-xs text-muted-foreground">Intérêts économisés</dt>
+                  <dt className="text-sm text-muted-foreground">Intérêts économisés</dt>
                   <dd className="text-lg font-semibold text-positive tabular">{mad0(impact.interestSaved)}</dd>
                   {impact.costSaved > impact.interestSaved + 0.5 ? (
-                    <dd className="text-[11px] text-muted-foreground tabular">{mad0(impact.costSaved)} avec TVA et assurance</dd>
+                    <dd className="text-xs text-muted-foreground tabular">{mad0(impact.costSaved)} avec TVA et assurance</dd>
                   ) : null}
                 </div>
                 {applied.mode === "reduce-duration" ? (
                   <div>
-                    <dt className="text-xs text-muted-foreground">Nouvelle durée</dt>
+                    <dt className="text-sm text-muted-foreground">Nouvelle durée</dt>
                     <dd className="text-lg font-semibold tabular">{durationLabel(summary.effectiveMonths - impact.monthsSaved)}</dd>
-                    <dd className="text-[11px] text-muted-foreground">{impact.monthsSaved} mois de moins</dd>
+                    <dd className="text-xs text-muted-foreground">{impact.monthsSaved} mois de moins</dd>
                   </div>
                 ) : (
                   <div>
-                    <dt className="text-xs text-muted-foreground">Nouvelle mensualité</dt>
+                    <dt className="text-sm text-muted-foreground">Nouvelle mensualité</dt>
                     <dd className="text-lg font-semibold tabular">{mad(impact.newInstallment)}</dd>
-                    <dd className="text-[11px] text-muted-foreground tabular">au lieu de {mad(summary.installment)}, hors assurance et TVA</dd>
+                    <dd className="text-xs text-muted-foreground tabular">au lieu de {mad(summary.installment)}, hors assurance et TVA</dd>
                   </div>
                 )}
-                <p className="col-span-2 self-end text-[11px] text-muted-foreground sm:col-span-1">
+                <p className="col-span-2 self-end text-xs text-muted-foreground sm:col-span-1">
                   Hors indemnités de remboursement anticipé éventuelles prévues par votre contrat.
                 </p>
               </dl>
             ) : null}
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">Activez pour simuler un remboursement partiel en cours de prêt.</p>
+          <p className="text-base text-muted-foreground">Activez pour simuler un remboursement partiel en cours de prêt.</p>
         )}
       </CardContent>
     </Card>
@@ -257,9 +257,9 @@ function AmortizationTable({ rows }: { rows: ScheduleRow[] }) {
 
   const slice = rows.slice(current * PAGE_SIZE, current * PAGE_SIZE + PAGE_SIZE);
   return (
-    <Collapsible.Root className="rounded-lg border bg-card" onOpenChange={(open) => open && setNow((d) => d ?? new Date())}>
-      <div className="flex items-center justify-between gap-3 p-4 sm:px-5">
-        <Collapsible.Trigger className="group flex items-center gap-2 rounded-md text-sm font-medium whitespace-nowrap">
+    <Collapsible.Root className="rounded-xl border bg-card" onOpenChange={(open) => open && setNow((d) => d ?? new Date())}>
+      <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:px-6">
+        <Collapsible.Trigger className="group flex items-center gap-2 rounded-md text-base font-medium whitespace-nowrap">
           <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
           Tableau d&apos;amortissement
           <span className="hidden font-normal text-muted-foreground sm:inline">({rows.length} échéances)</span>
@@ -268,7 +268,7 @@ function AmortizationTable({ rows }: { rows: ScheduleRow[] }) {
           <Download aria-hidden="true" /> Exporter CSV
         </Button>
       </div>
-      <Collapsible.Content className="border-t px-2 pb-2 sm:px-3">
+      <Collapsible.Content className="border-t px-2 pb-2 sm:px-4">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -299,7 +299,7 @@ function AmortizationTable({ rows }: { rows: ScheduleRow[] }) {
             ))}
           </TableBody>
         </Table>
-        <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-4 text-sm text-muted-foreground">
           <span>
             {hasCapitalized ? "Différé total : intérêts capitalisés (+). " : ""}
             Dates indicatives : 1re échéance le mois prochain.

@@ -75,7 +75,7 @@ export function BudgetDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <MonthSwitcher month={month} currentMonth={currentMonth} onChange={setMonth} />
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" asChild>
@@ -86,7 +86,7 @@ export function BudgetDashboard() {
           <Button onClick={openAdd} aria-keyshortcuts="N">
             <Plus aria-hidden="true" />
             Ajouter
-            <kbd className="ml-0.5 hidden rounded border border-brand-foreground/30 px-1 text-[10px] font-normal sm:inline">N</kbd>
+            <kbd className="ml-1 hidden rounded border border-brand-foreground/30 px-1 text-xs font-normal sm:inline">N</kbd>
           </Button>
         </div>
       </div>
@@ -124,7 +124,7 @@ export function BudgetDashboard() {
       <DaySheet state={sheet} onOpenChange={setSheet} categories={categories} />
 
       {undo ? (
-        <div role="status" className="fixed inset-x-4 bottom-20 z-40 mx-auto flex max-w-sm items-center justify-between gap-3 rounded-lg border bg-popover px-4 py-2.5 text-sm shadow-sm md:bottom-6">
+        <div role="status" className="fixed inset-x-4 bottom-20 z-40 mx-auto flex max-w-sm items-center justify-between gap-4 rounded-lg border bg-popover px-4 py-2 text-base shadow-sm md:bottom-6">
           <span>Opération supprimée.</span>
           <Button
             size="sm"

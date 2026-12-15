@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function LoanSimulatorPage() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Simulateur de crédit" description="Mensualité, coût total, TAEG et tableau d'amortissement." />
+      <PageHeader eyebrow="03 — Crédit" title="Simulateur de crédit" description="Mensualité, coût total, TAEG et tableau d'amortissement." />
       <LoanSimulator />
     </div>
   );

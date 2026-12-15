@@ -115,17 +115,17 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
         />
       </Field>
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label id="tx-category-label">Catégorie</Label>
         {visible.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucune catégorie active pour ce type. Ajoutez-en une dans les paramètres.</p>
+          <p className="text-base text-muted-foreground">Aucune catégorie active pour ce type. Ajoutez-en une dans les paramètres.</p>
         ) : (
           <ToggleGroup.Root
             type="single"
             value={categoryId}
             onValueChange={(v) => v && setCategoryId(v)}
             aria-labelledby="tx-category-label"
-            className="grid grid-cols-3 gap-1.5 sm:grid-cols-4"
+            className="grid grid-cols-3 gap-2 sm:grid-cols-4"
           >
             {visible.map((c) => (
               <ToggleGroup.Item
@@ -133,7 +133,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
                 value={c.id}
                 title={c.name}
                 className={cn(
-                  "flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg border px-1 py-2 text-center text-[11px] leading-tight transition-colors",
+                  "flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg border px-1 py-2 text-center text-xs leading-tight transition-colors",
                   "text-muted-foreground hover:bg-accent hover:text-foreground",
                   "data-[state=on]:border-brand data-[state=on]:bg-brand-soft data-[state=on]:text-foreground",
                 )}
@@ -148,7 +148,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-4">
         <Field id="tx-date" label="Date">
           <Input id="tx-date" type="date" value={txDate} onChange={(e) => e.target.value && setTxDate(e.target.value)} />
         </Field>
@@ -176,7 +176,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
       <div className="flex items-center gap-2">
         <Button type="submit" className="flex-1">
           {editing ? "Enregistrer" : "Ajouter"}
-          <kbd className="ml-1 hidden rounded border border-brand-foreground/30 px-1 text-[10px] font-normal sm:inline">Entrée</kbd>
+          <kbd className="ml-1 hidden rounded border border-brand-foreground/30 px-1 text-xs font-normal sm:inline">Entrée</kbd>
         </Button>
         {editing && onCancelEdit ? (
           <Button type="button" variant="outline" onClick={onCancelEdit}>
@@ -184,7 +184,7 @@ export function TransactionForm({ date, categories, editing, onSubmit, onCancelE
           </Button>
         ) : null}
       </div>
-      <p aria-live="polite" className="min-h-4 text-xs text-positive">
+      <p aria-live="polite" className="min-h-4 text-sm text-positive">
         {lastAdded}
       </p>
     </form>

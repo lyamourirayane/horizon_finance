@@ -27,10 +27,10 @@ export function BudgetGate({ children }: { children: React.ReactNode }) {
   return (
     <>
       {error ? (
-        <div role="alert" className="mb-6 flex items-start gap-3 rounded-lg border border-negative/40 bg-negative/5 p-3 text-sm">
-          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-negative" aria-hidden="true" />
+        <div role="alert" className="mb-6 flex items-start gap-4 rounded-lg border border-negative/40 bg-negative/5 p-4 text-base">
+          <AlertTriangle className="mt-1 size-4 shrink-0 text-negative" aria-hidden="true" />
           <p className="flex-1">{error}</p>
-          <button type="button" onClick={dismissError} className="rounded p-0.5 text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={dismissError} className="rounded p-1 text-muted-foreground hover:text-foreground">
             <X className="size-4" aria-hidden="true" />
             <span className="sr-only">Fermer l&apos;alerte</span>
           </button>
@@ -45,7 +45,7 @@ export function BudgetSkeleton() {
   return (
     <div aria-busy="true" aria-label="Chargement" className="space-y-6">
       <div className="h-9 w-64 animate-pulse rounded-md bg-muted" />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
           <div key={i} className="h-28 animate-pulse rounded-lg bg-muted" />
         ))}

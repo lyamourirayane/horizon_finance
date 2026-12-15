@@ -22,8 +22,8 @@ export function BottomNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
-                  active ? "text-brand" : "text-muted-foreground hover:text-foreground",
+                  "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors duration-200",
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <item.icon className="size-5" aria-hidden="true" />

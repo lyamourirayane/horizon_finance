@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export const AXIS_PROPS = {
   axisLine: false,
   tickLine: false,
-  tick: { fill: "var(--chart-text)", fontSize: 11 },
+  tick: { fill: "var(--chart-text)", fontSize: 12, fontFamily: "var(--font-fragment-mono)" },
 } as const;
 
 export const GRID_PROPS = { stroke: "var(--chart-grid)", vertical: false } as const;
@@ -28,10 +28,10 @@ export function ChartCard({
 }) {
   return (
     <Card className={cn("flex min-w-0 flex-col", className)}>
-      <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <CardHeader className="gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <CardTitle>{title}</CardTitle>
-          {description ? <CardDescription className="text-xs">{description}</CardDescription> : null}
+          {description ? <CardDescription className="text-sm">{description}</CardDescription> : null}
         </div>
         {actions}
       </CardHeader>
@@ -51,12 +51,12 @@ export interface TooltipRow {
 export function ChartTooltip({ title, rows, footer }: { title: string; rows: TooltipRow[]; footer?: string }) {
   if (rows.length === 0) return null;
   return (
-    <div className="min-w-40 rounded-lg border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-sm">
-      <p className="mb-1.5 font-medium">{title}</p>
+    <div className="min-w-40 rounded-xl border bg-popover px-4 py-2 text-sm text-popover-foreground shadow-float">
+      <p className="mb-2 font-medium">{title}</p>
       <ul className="space-y-1">
         {rows.map((r) => (
           <li key={r.label} className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-muted-foreground">
+            <span className="flex items-center gap-2 text-muted-foreground">
               {r.color ? (
                 <span
                   className="inline-block h-0.5 w-3 rounded-full"
@@ -69,7 +69,7 @@ export function ChartTooltip({ title, rows, footer }: { title: string; rows: Too
           </li>
         ))}
       </ul>
-      {footer ? <p className="mt-1.5 border-t pt-1.5 text-muted-foreground">{footer}</p> : null}
+      {footer ? <p className="mt-2 border-t pt-2 text-muted-foreground">{footer}</p> : null}
     </div>
   );
 }
@@ -102,7 +102,7 @@ export function ChartLegend({
             aria-pressed={!off}
             onClick={() => onToggle(it.key)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs transition-colors hover:bg-accent",
+              "inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm transition-colors hover:bg-accent",
               off ? "text-muted-foreground line-through opacity-60" : "text-foreground",
             )}
           >
@@ -133,5 +133,5 @@ export function useHiddenSeries() {
 }
 
 export function EmptyChart({ children }: { children: React.ReactNode }) {
-  return <div className="flex h-full min-h-48 items-center justify-center text-sm text-muted-foreground">{children}</div>;
+  return <div className="flex h-full min-h-48 items-center justify-center text-base text-muted-foreground">{children}</div>;
 }

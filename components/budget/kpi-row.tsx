@@ -46,7 +46,7 @@ export function KpiRow({ summary, savingsGoalPct }: { summary: MonthSummary; sav
   const usage = summary.budgetUsage;
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
       <Kpi
         label={isFuture ? "Dépenses prévues" : "Dépensé ce mois"}
         value={mad(isFuture ? summary.planned : summary.spent)}

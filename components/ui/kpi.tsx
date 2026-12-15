@@ -22,13 +22,13 @@ export interface KpiProps extends React.ComponentProps<"div"> {
   children?: React.ReactNode;
 }
 
-/** Carte KPI : libellé discret · gros chiffre tabulaire · variation en petit. */
+/** Carte KPI : libellé mono (Fragment Mono) · gros chiffre tabulaire · variation en petit. */
 export function Kpi({ label, value, hint, hintTone = "neutral", className, children, ...props }: KpiProps) {
   return (
-    <div className={cn("flex flex-col gap-1.5 rounded-lg border bg-card p-4 sm:p-5", className)} {...props}>
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
-      <p className="text-xl font-semibold tracking-tight tabular sm:text-2xl">{value}</p>
-      {hint ? <p className={cn("text-xs tabular", toneClass[hintTone])}>{hint}</p> : null}
+    <div className={cn("flex flex-col gap-2 rounded-xl border bg-card p-4 sm:p-6", className)} {...props}>
+      <p className="eyebrow text-muted-foreground">{label}</p>
+      <p className="font-display text-2xl tabular sm:text-3xl">{value}</p>
+      {hint ? <p className={cn("text-sm tabular", toneClass[hintTone])}>{hint}</p> : null}
       {children}
     </div>
   );

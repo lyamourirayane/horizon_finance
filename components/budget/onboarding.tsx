@@ -67,7 +67,7 @@ export function Onboarding() {
 
   return (
     <div className="mx-auto max-w-xl py-4 sm:py-10">
-      <ol className="mb-8 flex items-center gap-2 text-xs" aria-label="Étapes">
+      <ol className="mb-8 flex items-center gap-2 text-sm" aria-label="Étapes">
         {STEPS.map((label, i) => (
           <li key={label} className="flex flex-1 flex-col gap-2" aria-current={i === step ? "step" : undefined}>
             <span className={cn("h-1 rounded-full", i <= step ? "bg-brand" : "bg-muted")} />
@@ -80,7 +80,7 @@ export function Onboarding() {
 
       <form onSubmit={next} className="space-y-6" noValidate>
         {step === 0 && (
-          <section className="space-y-5">
+          <section className="space-y-6">
             <Header ref={headingRef} title="Bienvenue sur Horizon" text="Commençons par votre revenu mensuel net. Il sert au calcul du taux d'épargne quand aucun revenu n'est saisi." />
             <Field id="ob-income" label="Revenu mensuel net (MAD)" error={error}>
               <Input id="ob-income" inputMode="decimal" autoFocus placeholder="15 000" value={income} onChange={(e) => setIncome(e.target.value)} aria-invalid={Boolean(error)} />
@@ -88,7 +88,7 @@ export function Onboarding() {
           </section>
         )}
         {step === 1 && (
-          <section className="space-y-5">
+          <section className="space-y-6">
             <Header ref={headingRef} title="Votre budget de dépenses" text="Le plafond mensuel de vos dépenses de consommation (hors investissements)." />
             <Field id="ob-budget" label="Budget mensuel (MAD)" error={error} hint={incomeValue ? `Soit ${formatPercent((budgetValue ?? 0) / incomeValue, { decimals: 0 })} de votre revenu de ${formatMAD(incomeValue, { decimals: 0 })}.` : undefined}>
               <Input id="ob-budget" inputMode="decimal" autoFocus value={budget} onChange={(e) => setBudget(e.target.value)} aria-invalid={Boolean(error)} />
@@ -99,11 +99,11 @@ export function Onboarding() {
           </section>
         )}
         {step === 2 && (
-          <section className="space-y-5">
+          <section className="space-y-6">
             <Header ref={headingRef} title="Vos catégories" text="Décochez celles qui ne vous concernent pas. Vous pourrez les modifier à tout moment dans les paramètres." />
             {TYPE_ORDER.map((type) => (
               <fieldset key={type} className="space-y-2">
-                <legend className="mb-2 text-xs font-medium text-muted-foreground">{GROUP_TITLES[type]}</legend>
+                <legend className="mb-2 text-sm font-medium text-muted-foreground">{GROUP_TITLES[type]}</legend>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {DEFAULT_CATEGORIES.filter((c) => c.type === type).map((c) => {
                     const on = enabled.has(c.id);
@@ -115,7 +115,7 @@ export function Onboarding() {
                         aria-checked={on}
                         onClick={() => toggle(c.id)}
                         className={cn(
-                          "flex items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+                          "flex items-center gap-4 rounded-lg border px-4 py-2 text-left text-base transition-colors",
                           on ? "border-foreground/25 bg-card" : "bg-transparent text-muted-foreground opacity-70",
                         )}
                       >
@@ -130,11 +130,11 @@ export function Onboarding() {
                 </div>
               </fieldset>
             ))}
-            {error ? <p role="alert" className="text-xs text-negative">{error}</p> : null}
+            {error ? <p role="alert" className="text-sm text-negative">{error}</p> : null}
           </section>
         )}
 
-        <div className="flex items-center justify-between gap-3 border-t pt-5">
+        <div className="flex items-center justify-between gap-4 border-t pt-6">
           {step > 0 ? (
             <Button type="button" variant="ghost" onClick={() => { setError(null); setStep(step - 1); }}>
               Précédent
@@ -154,11 +154,11 @@ export function Onboarding() {
 
 const Header = React.forwardRef<HTMLHeadingElement, { title: string; text: string }>(function Header({ title, text }, ref) {
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <h1 ref={ref} tabIndex={-1} className="text-xl font-semibold tracking-tight outline-none">
         {title}
       </h1>
-      <p className="text-sm text-muted-foreground">{text}</p>
+      <p className="text-base text-muted-foreground">{text}</p>
     </div>
   );
 });

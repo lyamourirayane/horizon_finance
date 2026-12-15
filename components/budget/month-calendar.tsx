@@ -51,7 +51,7 @@ export function MonthCalendar({
   const dots = (d: DayTotals) => {
     const ids = d.expenseCategoryIds;
     return (
-      <span className="flex items-center gap-0.5" aria-hidden="true">
+      <span className="flex items-center gap-1" aria-hidden="true">
         {ids.slice(0, MAX_DOTS).map((id) => (
           <span key={id} className="size-1.5 rounded-full" style={{ backgroundColor: categories.get(id)?.color ?? "var(--chart-neutral)" }} />
         ))}
@@ -64,16 +64,16 @@ export function MonthCalendar({
     <>
       {/* ≥ sm : grille lundi → dimanche */}
       <div className="hidden sm:block" role="group" aria-label="Calendrier du mois">
-        <div className="grid grid-cols-7 gap-1.5 pb-1.5">
+        <div className="grid grid-cols-7 gap-2 pb-2">
           {WEEKDAY_LABELS.map((l) => (
-            <div key={l} aria-hidden="true" className="px-2 text-xs font-medium text-muted-foreground">
+            <div key={l} aria-hidden="true" className="px-2 text-sm font-medium text-muted-foreground">
               {l}
             </div>
           ))}
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {weeks.map((week, wi) => (
-            <div key={wi} className="grid grid-cols-7 gap-1.5">
+            <div key={wi} className="grid grid-cols-7 gap-2">
               {week.map((date, di) => {
                 if (!date) return <div key={di} className="min-h-22 rounded-lg" />;
                 const d = byDate.get(date)!;
@@ -87,7 +87,7 @@ export function MonthCalendar({
                       aria-label={dayLabel(d, isToday, isFuture)}
                       style={heat(d.expense, max)}
                       className={cn(
-                        "group flex min-h-22 w-full flex-col justify-between rounded-lg border bg-card p-2 text-left transition-colors hover:border-foreground/30 lg:min-h-24",
+                        "group flex min-h-22 w-full flex-col justify-between rounded-xl border bg-card p-2 text-left transition-colors hover:border-foreground/30 lg:min-h-24",
                         isToday && "border-brand ring-1 ring-brand",
                         isFuture && "border-dashed",
                       )}
@@ -95,7 +95,7 @@ export function MonthCalendar({
                       <span className="flex items-start justify-between">
                         <span
                           className={cn(
-                            "inline-flex size-6 items-center justify-center rounded-md text-xs tabular",
+                            "inline-flex size-6 items-center justify-center rounded-md text-sm tabular",
                             isToday ? "bg-brand font-semibold text-brand-foreground" : isFuture ? "text-muted-foreground" : "font-medium",
                           )}
                         >
@@ -105,7 +105,7 @@ export function MonthCalendar({
                       </span>
                       <span className={cn("flex flex-col gap-1", isFuture && "opacity-60")}>
                         {d.expense > 0 ? (
-                          <span className="text-[13px] font-medium tabular leading-none">{formatNumber(d.expense, { decimals: 0 })}</span>
+                          <span className="text-sm font-medium tabular leading-none">{formatNumber(d.expense, { decimals: 0 })}</span>
                         ) : null}
                         {dots(d)}
                       </span>
@@ -129,10 +129,10 @@ export function MonthCalendar({
                 type="button"
                 onClick={() => onSelectDay(d.date)}
                 aria-label={dayLabel(d, isToday, isFuture)}
-                className={cn("flex h-12 w-full items-center gap-3 px-3 text-left", isToday && "bg-brand-soft", isFuture && "text-muted-foreground")}
+                className={cn("flex h-12 w-full items-center gap-4 px-4 text-left", isToday && "bg-brand-soft", isFuture && "text-muted-foreground")}
               >
-                <span className="w-14 shrink-0 text-xs capitalize">
-                  <span className={cn("block text-sm tabular", isToday ? "font-semibold text-brand" : "font-medium")}>
+                <span className="w-14 shrink-0 text-sm capitalize">
+                  <span className={cn("block text-base tabular", isToday ? "font-semibold text-brand" : "font-medium")}>
                     {Number(d.date.slice(8))}
                   </span>
                   {format(parseISO(d.date), "EEE", { locale: fr })}
@@ -146,7 +146,7 @@ export function MonthCalendar({
                   style={heat(d.expense, max) ?? { backgroundColor: "transparent" }}
                   aria-hidden="true"
                 />
-                <span className="w-24 shrink-0 text-right text-sm tabular">
+                <span className="w-24 shrink-0 text-right text-base tabular">
                   {d.expense > 0 ? formatMAD(d.expense, { decimals: 0 }) : <span className="text-muted-foreground">—</span>}
                 </span>
               </button>

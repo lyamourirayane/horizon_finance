@@ -35,7 +35,7 @@ export function CategoriesManager() {
 
   return (
     <div className="space-y-4">
-      <p aria-live="polite" className="text-sm text-muted-foreground empty:hidden">{notice}</p>
+      <p aria-live="polite" className="text-base text-muted-foreground empty:hidden">{notice}</p>
       {TYPE_ORDER.map((type) => {
         const list = categories.filter((c) => c.type === type).sort((a, b) => Number(a.archived) - Number(b.archived));
         return (
@@ -43,7 +43,7 @@ export function CategoriesManager() {
             <CardHeader className="flex-row items-center justify-between">
               <div className="space-y-1">
                 <CardTitle>{TITLES[type]}</CardTitle>
-                <CardDescription className="text-xs">{list.filter((c) => !c.archived).length} active(s)</CardDescription>
+                <CardDescription className="text-sm">{list.filter((c) => !c.archived).length} active(s)</CardDescription>
               </div>
               <Button size="sm" variant="outline" onClick={() => setEditor({ category: null, type })}>
                 <Plus aria-hidden="true" /> Ajouter
@@ -54,14 +54,14 @@ export function CategoriesManager() {
                 {list.map((c) => {
                   const used = usage.get(c.id) ?? 0;
                   return (
-                    <li key={c.id} className={cn("flex items-center gap-3 px-3 py-2", c.archived && "opacity-60")}>
+                    <li key={c.id} className={cn("flex items-center gap-4 px-4 py-2", c.archived && "opacity-60")}>
                       <CategoryBadge icon={c.icon} color={c.color} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm">
+                        <p className="truncate text-base">
                           {c.name}
-                          {c.archived ? <span className="ml-2 rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">Archivée</span> : null}
+                          {c.archived ? <span className="ml-2 rounded border px-2 py-1 text-xs text-muted-foreground">Archivée</span> : null}
                         </p>
-                        <p className="text-xs text-muted-foreground tabular">
+                        <p className="text-sm text-muted-foreground tabular">
                           {[c.monthlyBudget ? `Budget ${formatMAD(c.monthlyBudget, { decimals: 0 })}` : null, used ? `${used} opération(s)` : "Inutilisée"].filter(Boolean).join(" · ")}
                         </p>
                       </div>

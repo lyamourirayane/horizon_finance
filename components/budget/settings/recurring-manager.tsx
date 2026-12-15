@@ -31,10 +31,10 @@ export function RecurringManager() {
 
   return (
     <Card>
-      <CardHeader className="flex-row items-start justify-between gap-3">
+      <CardHeader className="flex-row items-start justify-between gap-4">
         <div className="space-y-1">
           <CardTitle>Opérations récurrentes</CardTitle>
-          <CardDescription className="text-xs">
+          <CardDescription className="text-sm">
             Loyer, abonnements, salaire… Elles sont ajoutées automatiquement à l&apos;ouverture de chaque mois, une seule fois.
           </CardDescription>
         </div>
@@ -44,7 +44,7 @@ export function RecurringManager() {
       </CardHeader>
       <CardContent>
         {sorted.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
+          <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed py-10 text-center text-base text-muted-foreground">
             <Repeat className="size-4" aria-hidden="true" />
             Aucune opération récurrente.
           </div>
@@ -53,19 +53,19 @@ export function RecurringManager() {
             {sorted.map((r) => {
               const cat = catMap.get(r.categoryId);
               return (
-                <li key={r.id} className={cn("flex items-center gap-3 px-3 py-2", !r.active && "opacity-60")}>
+                <li key={r.id} className={cn("flex items-center gap-4 px-4 py-2", !r.active && "opacity-60")}>
                   <CategoryBadge icon={cat?.icon ?? "ellipsis"} color={cat?.color ?? "#78716c"} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm">
+                    <p className="truncate text-base">
                       {r.label}
-                      {!r.active ? <span className="ml-2 rounded border px-1.5 py-0.5 text-[10px] text-muted-foreground">En pause</span> : null}
+                      {!r.active ? <span className="ml-2 rounded border px-2 py-1 text-xs text-muted-foreground">En pause</span> : null}
                     </p>
-                    <p className="truncate text-xs text-muted-foreground tabular">
+                    <p className="truncate text-sm text-muted-foreground tabular">
                       {TYPE_LABELS[r.type]} · {cat?.name ?? "—"} · le {r.dayOfMonth} du mois
                       {r.endDate ? ` · jusqu'au ${formatDate(r.endDate)}` : ""}
                     </p>
                   </div>
-                  <span className="text-sm font-medium tabular whitespace-nowrap">{formatMAD(r.amount)}</span>
+                  <span className="text-base font-medium tabular whitespace-nowrap">{formatMAD(r.amount)}</span>
                   <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label={r.active ? `Mettre en pause ${r.label}` : `Réactiver ${r.label}`} onClick={() => saveRecurring({ ...r, active: !r.active })}>
                     {r.active ? <Pause /> : <Play />}
                   </Button>
@@ -161,7 +161,7 @@ function RecurringForm({ rule, categories, today, onSave, onCancel }: { rule: Re
         }}
         options={(["expense", "investment", "income"] as const).map((t) => ({ value: t, label: TYPE_LABELS[t] }))}
       />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field id="rec-label" label="Libellé">
           <Input id="rec-label" autoFocus maxLength={60} placeholder="Ex. Loyer" value={label} onChange={(e) => setLabel(e.target.value)} />
         </Field>
@@ -192,7 +192,7 @@ function RecurringForm({ rule, categories, today, onSave, onCancel }: { rule: Re
           <Input id="rec-end" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
         </Field>
       </div>
-      {error ? <p role="alert" className="text-xs text-negative">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-negative">{error}</p> : null}
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onCancel}>
           Annuler

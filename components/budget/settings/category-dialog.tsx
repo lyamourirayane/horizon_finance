@@ -75,9 +75,9 @@ function CategoryForm({ category, type, onSave, onCancel }: { category: Category
           <Input id="cat-budget" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} />
         </Field>
       ) : null}
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label id="cat-color-label">Couleur</Label>
-        <ToggleGroup.Root type="single" value={color} onValueChange={(v) => v && setColor(v)} aria-labelledby="cat-color-label" className="flex flex-wrap gap-1.5">
+        <ToggleGroup.Root type="single" value={color} onValueChange={(v) => v && setColor(v)} aria-labelledby="cat-color-label" className="flex flex-wrap gap-2">
           {CATEGORY_COLORS.map((c) => (
             <ToggleGroup.Item
               key={c}
@@ -89,9 +89,9 @@ function CategoryForm({ category, type, onSave, onCancel }: { category: Category
           ))}
         </ToggleGroup.Root>
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label id="cat-icon-label">Icône</Label>
-        <ToggleGroup.Root type="single" value={icon} onValueChange={(v) => v && setIcon(v)} aria-labelledby="cat-icon-label" className="grid max-h-40 grid-cols-8 gap-1 overflow-y-auto rounded-lg border p-1.5">
+        <ToggleGroup.Root type="single" value={icon} onValueChange={(v) => v && setIcon(v)} aria-labelledby="cat-icon-label" className="grid max-h-40 grid-cols-8 gap-1 overflow-y-auto rounded-lg border p-2">
           {ICON_KEYS.map((k) => (
             <ToggleGroup.Item
               key={k}

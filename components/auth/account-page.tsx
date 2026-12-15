@@ -22,7 +22,7 @@ export function AccountPage() {
   return (
     <div className="max-w-2xl space-y-6">
       {error ? (
-        <p role="alert" className="rounded-lg border border-negative/40 bg-negative/5 px-4 py-3 text-sm text-negative">{error}</p>
+        <p role="alert" className="rounded-lg border border-negative/40 bg-negative/5 px-4 py-4 text-base text-negative">{error}</p>
       ) : null}
       {status === "disabled" ? <NotConfigured /> : null}
       {status === "loading" ? <div aria-busy="true" aria-label="Chargement" className="h-48 animate-pulse rounded-lg bg-muted" /> : null}
@@ -50,9 +50,9 @@ function NotConfigured() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <details className="rounded-md border px-4 py-3 text-sm">
+        <details className="rounded-md border px-4 py-4 text-base">
           <summary className="cursor-pointer font-medium">Activer la synchronisation (administrateur)</summary>
-          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-muted-foreground">
+          <ol className="mt-4 list-decimal space-y-2 pl-6 text-muted-foreground">
             <li>Créer un projet Supabase et exécuter <code className="text-foreground">supabase/migrations/0001_budget_items.sql</code>.</li>
             <li>Activer le fournisseur Google (Authentication → Providers) et ajouter l&apos;URL <code className="text-foreground">/compte</code> du site aux URL de redirection.</li>
             <li>
@@ -90,7 +90,7 @@ function SignIn() {
           {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <GoogleMark />}
           Continuer avec Google
         </Button>
-        <p className="flex items-start gap-2 text-xs text-muted-foreground">
+        <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <ShieldCheck className="mt-px size-3.5 shrink-0" aria-hidden="true" />
           Chaque compte n&apos;accède qu&apos;à ses propres données (règles de sécurité au niveau de la base). Vos données locales ne sont importées
           que si vous le demandez.
@@ -111,14 +111,14 @@ function GoogleMark() {
 function Profile({ user }: { user: AuthUser }) {
   return (
     <Card>
-      <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
-        <div className="flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground" aria-hidden="true">
+      <CardContent className="flex flex-wrap items-center justify-between gap-4 p-6">
+        <div className="flex items-center gap-4">
+          <span className="flex size-10 items-center justify-center rounded-full bg-brand text-base font-semibold text-brand-foreground" aria-hidden="true">
             {(user.name ?? user.email ?? "?").charAt(0).toUpperCase()}
           </span>
           <div>
-            <p className="text-sm font-medium">{user.name ?? "Connecté"}</p>
-            <p className="text-xs text-muted-foreground">{user.email}</p>
+            <p className="text-base font-medium">{user.name ?? "Connecté"}</p>
+            <p className="text-sm text-muted-foreground">{user.email}</p>
           </div>
         </div>
         <Button variant="outline" size="sm" onClick={() => void signOut()}>
@@ -177,7 +177,7 @@ function Migration({ user }: { user: AuthUser }) {
         </CardTitle>
         <CardDescription>Votre budget est maintenant enregistré dans votre compte. Vous pouvez y importer ce que vous aviez saisi hors connexion.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 text-sm" aria-live="polite">
+      <CardContent className="space-y-4 text-base" aria-live="polite">
         {state.phase === "checking" || state.phase === "working" ? (
           <p className="flex items-center gap-2 text-muted-foreground">
             <Loader2 className="size-4 animate-spin" aria-hidden="true" /> {state.phase === "checking" ? "Comparaison en cours…" : "Import en cours…"}
@@ -185,7 +185,7 @@ function Migration({ user }: { user: AuthUser }) {
         ) : null}
         {state.phase === "error" ? <p className="text-negative">{state.message}</p> : null}
         {state.phase === "done" ? (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <p className="text-positive">Import terminé. Une copie reste sur cet appareil par sécurité.</p>
             <Button variant="outline" size="sm" onClick={() => void clearLocal()}>Effacer la copie locale</Button>
           </div>
@@ -194,13 +194,13 @@ function Migration({ user }: { user: AuthUser }) {
           <>
             {state.plan.kind === "nothing" ? <p className="text-muted-foreground">Aucune donnée locale à importer.</p> : null}
             {state.plan.kind === "in-sync" ? (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <p className="text-muted-foreground">Les données de cet appareil sont déjà dans votre compte.</p>
                 <Button variant="outline" size="sm" onClick={() => void clearLocal()}>Effacer la copie locale</Button>
               </div>
             ) : null}
             {state.plan.kind === "import" ? (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <p>
                   Cet appareil contient un budget ({count(state.plan.localTransactions)}) et votre compte est vide.
                 </p>
@@ -208,7 +208,7 @@ function Migration({ user }: { user: AuthUser }) {
               </div>
             ) : null}
             {state.plan.kind === "conflict" ? (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <p>
                   Cet appareil ({count(state.plan.localTransactions)}) et votre compte ({count(state.plan.remoteTransactions)}) ont des données différentes.
                   Par défaut, c&apos;est votre compte qui fait foi.

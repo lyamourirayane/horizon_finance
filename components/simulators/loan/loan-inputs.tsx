@@ -27,11 +27,11 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
 
   return (
     <Card>
-      <CardContent className="space-y-7 p-5">
+      <CardContent className="space-y-8 p-6">
         <section className="space-y-4" aria-labelledby="sec-pret">
-          <h2 id="sec-pret" className="text-sm font-medium">Votre prêt</h2>
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted-foreground">Type de crédit</p>
+          <h2 id="sec-pret" className="text-base font-medium">Votre prêt</h2>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-muted-foreground">Type de crédit</p>
             <Segmented
               label="Type de crédit"
               value={form.loanType}
@@ -43,7 +43,7 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
                 { value: "auto", label: "Auto" },
               ]}
             />
-            <p className="text-[11px] text-muted-foreground">Le type ne change que les valeurs par défaut (indicatives).</p>
+            <p className="text-xs text-muted-foreground">Le type ne change que les valeurs par défaut (indicatives).</p>
           </div>
 
           <Field id="loan-amount" label="Montant emprunté" error={errors.amount}>
@@ -90,7 +90,7 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
           </Field>
 
           <Field id="loan-rate" label="Taux nominal annuel" error={errors.ratePct}>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <Slider aria-label="Taux nominal annuel" min={0} max={15} step={0.05} value={[Math.min(form.ratePct, 15)]} onValueChange={([v]) => update("ratePct", Math.round(v * 100) / 100)} />
               <NumberInput id="loan-rate" className="w-28" suffix="%" value={form.ratePct} min={LOAN_LIMITS.rate.min} max={LOAN_LIMITS.rate.max} onValueChange={(v) => update("ratePct", v)} onErrorChange={err("ratePct")} />
             </div>
@@ -98,7 +98,7 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
         </section>
 
         <section className="space-y-4" aria-labelledby="sec-frais">
-          <h2 id="sec-frais" className="text-sm font-medium">Frais et assurance</h2>
+          <h2 id="sec-frais" className="text-base font-medium">Frais et assurance</h2>
           <Field
             id="loan-fees"
             label="Frais de dossier"
@@ -135,8 +135,8 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
           <Field id="loan-insurance" label="Assurance emprunteur (taux annuel)" error={errors.insurancePct}>
             <NumberInput id="loan-insurance" suffix="%/an" decimals={3} value={form.insurancePct} min={LOAN_LIMITS.insurance.min} max={LOAN_LIMITS.insurance.max} onValueChange={(v) => update("insurancePct", v)} onErrorChange={err("insurancePct")} />
           </Field>
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted-foreground">Assurance calculée sur</p>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-muted-foreground">Assurance calculée sur</p>
             <Segmented
               label="Base de calcul de l'assurance"
               value={form.insuranceBase}
@@ -149,9 +149,9 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
             />
           </div>
 
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-3">
-              <label htmlFor="loan-vat-on" className="text-sm">TVA sur les intérêts</label>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <label htmlFor="loan-vat-on" className="text-base">TVA sur les intérêts</label>
               <Switch id="loan-vat-on" checked={form.vatEnabled} onCheckedChange={(v) => update("vatEnabled", v)} />
             </div>
             {form.vatEnabled ? (
@@ -163,20 +163,20 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
         </section>
 
         <section className="space-y-4" aria-labelledby="sec-revenu">
-          <h2 id="sec-revenu" className="text-sm font-medium">Capacité d&apos;emprunt</h2>
+          <h2 id="sec-revenu" className="text-base font-medium">Capacité d&apos;emprunt</h2>
           <Field id="loan-income" label="Revenu mensuel net (optionnel)" error={errors.income} hint="Pour calculer votre taux d'endettement (seuil usuel : 40 %).">
             <NumberInput id="loan-income" suffix="MAD" decimals={0} value={form.income} min={LOAN_LIMITS.income.min} max={LOAN_LIMITS.income.max} onValueChange={(v) => update("income", v)} onErrorChange={err("income")} />
           </Field>
         </section>
 
         <Collapsible.Root className="border-t pt-4" defaultOpen={form.deferralEnabled}>
-          <Collapsible.Trigger className="group flex w-full items-center justify-between rounded-md text-sm font-medium">
+          <Collapsible.Trigger className="group flex w-full items-center justify-between rounded-md text-base font-medium">
             Différé de remboursement
             <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
           </Collapsible.Trigger>
           <Collapsible.Content className="space-y-4 pt-4">
-            <div className="flex items-center justify-between gap-3">
-              <label htmlFor="loan-deferral-on" className="text-sm">Activer un différé</label>
+            <div className="flex items-center justify-between gap-4">
+              <label htmlFor="loan-deferral-on" className="text-base">Activer un différé</label>
               <Switch id="loan-deferral-on" checked={form.deferralEnabled} onCheckedChange={(v) => update("deferralEnabled", v)} />
             </div>
             {form.deferralEnabled ? (
@@ -194,7 +194,7 @@ export function LoanInputs({ form, update, onTypeChange }: { form: LoanForm; upd
                     { value: "total", label: "Total" },
                   ]}
                 />
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {form.deferralType === "partial"
                     ? "Partiel : vous ne payez que les intérêts (et l'assurance), le capital ne baisse pas."
                     : "Total : vous ne payez que l'assurance, les intérêts s'ajoutent au capital (capitalisation)."}

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ComptePage() {
   return (
     <div className="space-y-6">
-      <PageHeader title="Compte" description="Connexion et synchronisation de votre budget." />
+      <PageHeader eyebrow="Compte" title="Vos données, partout" description="Connexion et synchronisation de votre budget." />
       <AccountPage />
     </div>
   );

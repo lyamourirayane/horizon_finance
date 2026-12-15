@@ -63,9 +63,9 @@ export function GeneralSettings() {
           <Field id="set-goal" label="Objectif d'épargne (%)" error={errors.savingsGoalPct} hint="Facultatif">
             <Input id="set-goal" inputMode="decimal" value={goal} onChange={(e) => { setGoal(e.target.value); setSaved(false); }} aria-invalid={Boolean(errors.savingsGoalPct)} />
           </Field>
-          <div className="flex items-center gap-3 sm:col-span-3">
+          <div className="flex items-center gap-4 sm:col-span-3">
             <Button type="submit">Enregistrer</Button>
-            <span aria-live="polite" className="text-xs text-positive">{saved ? "Enregistré." : ""}</span>
+            <span aria-live="polite" className="text-sm text-positive">{saved ? "Enregistré." : ""}</span>
           </div>
         </form>
       </CardContent>

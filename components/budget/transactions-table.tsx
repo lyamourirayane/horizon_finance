@@ -110,7 +110,7 @@ export function TransactionsTable({
               placeholder="Rechercher…"
               value={query}
               onChange={(e) => withReset(setQuery)(e.target.value)}
-              className="pl-9"
+              className="pl-10"
             />
           </div>
           <Select
@@ -149,7 +149,7 @@ export function TransactionsTable({
         </div>
 
         {rows.length === 0 ? (
-          <p className="py-10 text-center text-sm text-muted-foreground">Aucune opération ne correspond à ces filtres.</p>
+          <p className="py-10 text-center text-base text-muted-foreground">Aucune opération ne correspond à ces filtres.</p>
         ) : (
           <>
             <Table>
@@ -182,7 +182,7 @@ export function TransactionsTable({
                           <CategoryBadge icon={cat?.icon ?? "ellipsis"} color={cat?.color ?? "#78716c"} className="size-6" />
                           <span className="min-w-0 max-w-[7rem] sm:max-w-none">
                             <span className="block truncate">{cat?.name ?? "Catégorie supprimée"}</span>
-                            <span className="block text-xs text-muted-foreground sm:hidden">{formatDayMonth(t.date)}</span>
+                            <span className="block text-sm text-muted-foreground sm:hidden">{formatDayMonth(t.date)}</span>
                           </span>
                           {t.recurringId ? <Repeat className="size-3 shrink-0 text-muted-foreground" aria-label="Récurrent" /> : null}
                         </button>
@@ -207,7 +207,7 @@ export function TransactionsTable({
                 })}
               </TableBody>
             </Table>
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span className="tabular">
                 {rows.length} opération{rows.length > 1 ? "s" : ""}
               </span>

@@ -44,6 +44,6 @@ export const useThemeStore = create<ThemeState>()(
  * Script exécuté dans <head> avant le premier paint : lit la préférence persistée par Zustand
  * ({"state":{"theme":"dark"},"version":0}) et pose la classe `.dark`. Évite le flash de thème.
  */
-export const themeInitScript = `(function(){try{var v=localStorage.getItem(${JSON.stringify(
+export const themeInitScript = `(function(){document.documentElement.classList.add("js");try{var v=localStorage.getItem(${JSON.stringify(
   THEME_STORAGE_KEY,
 )});if(v&&JSON.parse(v).state.theme==="dark")document.documentElement.classList.add("dark")}catch(e){}})()`;

@@ -60,7 +60,7 @@ export function LoanCostDonut({ slices }: { slices: CostSlice[] }) {
             </PieChart>
           </ResponsiveContainer>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-[11px] text-muted-foreground">{hidden.size ? "Sélection" : "Total payé"}</span>
+            <span className="text-xs text-muted-foreground">{hidden.size ? "Sélection" : "Total payé"}</span>
             <span className="text-base font-semibold tabular">{formatCompactMAD(shownTotal)}</span>
           </div>
         </div>
@@ -73,11 +73,11 @@ export function LoanCostDonut({ slices }: { slices: CostSlice[] }) {
                   type="button"
                   aria-pressed={!off}
                   onClick={() => toggle(s.key)}
-                  className={cn("flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent", off && "opacity-50")}
+                  className={cn("flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-base transition-colors hover:bg-accent", off && "opacity-50")}
                 >
                   <span className="size-2.5 shrink-0 rounded-full ring-1 ring-border" style={{ backgroundColor: LOAN_COLORS[s.key] }} aria-hidden="true" />
                   <span className={cn("flex-1 truncate", off && "line-through")}>{s.label}</span>
-                  <span className="w-12 text-right text-xs text-muted-foreground tabular">{formatPercent(grand > 0 ? s.value / grand : 0, { decimals: 1 })}</span>
+                  <span className="w-12 text-right text-sm text-muted-foreground tabular">{formatPercent(grand > 0 ? s.value / grand : 0, { decimals: 1 })}</span>
                   <span className="w-28 shrink-0 text-right font-medium tabular">{formatMAD(s.value, { decimals: 0 })}</span>
                 </button>
               </li>

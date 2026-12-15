@@ -57,15 +57,15 @@ export function Insights({ insights, categories, transactions }: { insights: Ins
   if (insights.length === 0) return null;
   const txMap = new Map(transactions.map((t) => [t.id, t]));
   return (
-    <section aria-label="Points clés du mois" className="grid gap-3 md:grid-cols-3">
+    <section aria-label="Points clés du mois" className="grid gap-4 md:grid-cols-3">
       {insights.map((i) => {
         const d = describe(i, categories, txMap);
         return (
-          <div key={i.id} className="flex gap-3 rounded-lg border bg-card p-4">
-            <d.icon className={cn("mt-0.5 size-4 shrink-0", TONE[i.tone])} aria-hidden="true" />
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-sm font-medium tabular">{d.title}</p>
-              <p className="truncate text-xs text-muted-foreground tabular">{d.detail}</p>
+          <div key={i.id} className="flex min-w-0 gap-4 rounded-xl border bg-card p-4">
+            <d.icon className={cn("mt-1 size-4 shrink-0", TONE[i.tone])} aria-hidden="true" />
+            <div className="min-w-0 space-y-1">
+              <p className="text-base font-medium tabular">{d.title}</p>
+              <p className="truncate text-sm text-muted-foreground tabular">{d.detail}</p>
             </div>
           </div>
         );

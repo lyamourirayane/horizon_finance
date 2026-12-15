@@ -26,16 +26,16 @@ export function Segmented<T extends string>({
       value={value}
       onValueChange={(v) => v && onValueChange(v as T)}
       aria-label={label}
-      className={cn("inline-flex rounded-lg border bg-muted p-0.5", className)}
+      className={cn("inline-flex rounded-full bg-muted p-1", className)}
     >
       {options.map((o) => (
         <ToggleGroup.Item
           key={o.value}
           value={o.value}
           className={cn(
-            "flex-1 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground transition-colors",
-            "hover:text-foreground data-[state=on]:bg-background data-[state=on]:font-medium data-[state=on]:text-foreground data-[state=on]:shadow-xs",
-            size === "sm" ? "h-7 text-xs" : "h-8",
+            "flex-1 rounded-full px-2 text-base whitespace-nowrap sm:px-4 text-muted-foreground transition-[background-color,color,box-shadow] duration-200 ease-out",
+            "hover:text-foreground data-[state=on]:bg-background data-[state=on]:font-medium data-[state=on]:text-foreground data-[state=on]:shadow-[0_1px_2px_rgb(0_0_0/0.08)]",
+            size === "sm" ? "h-6 text-sm" : "h-8",
           )}
         >
           {o.label}

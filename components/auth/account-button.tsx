@@ -12,7 +12,7 @@ export function AccountButton() {
     <Button variant="ghost" size="icon" asChild>
       <Link href="/compte" aria-label={label} title={label} className="relative">
         {user ? (
-          <span className="flex size-6 items-center justify-center rounded-full bg-brand text-[11px] font-semibold text-brand-foreground" aria-hidden="true">
+          <span className="flex size-6 items-center justify-center rounded-full bg-brand text-xs font-semibold text-brand-foreground" aria-hidden="true">
             {(user.name ?? user.email ?? "?").charAt(0).toUpperCase()}
           </span>
         ) : (
